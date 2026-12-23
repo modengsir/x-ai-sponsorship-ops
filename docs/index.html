@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="kinari">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X 中文区 AI 赛道 · 商单接单 & 飞书组局 SOP（日式简约版）</title>
+  <style>
+    /* =========================================
+       JAPANESE MINIMALIST SOLID PALETTE (和色・純色)
+    ========================================= */
+    :root {
+      /* 生成 Kinari (Default Washi Paper) */
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-glass: #f6f3ec;
+      --surface-muted: #eeeadf;
+      --border: #ddd7c9;
+      --border-strong: #c6beb0;
+      --text: #262522;
+      --text-secondary: #534f48;
+      --text-muted: #847d72;
+
+      /* 主轴色（随主题切换） */
+      --accent: #2e4b73;        /* 藍染 Ai */
+      --accent-hover: #233b5c;
+
+      /* 日式传统和色（纯色） */
+      --indigo: #2e4b73;        /* 藍染 Ai */
+      --violet: #6a5d8f;        /* 桔梗 Kikyo */
+      --fuchsia: #8c5a7a;       /* 梅紫 Umemurasaki */
+      --pink: #b56576;          /* 薄紅 Usubeni */
+      --rose: #b84a39;          /* 茜紅 Akane */
+      --orange: #c26a3b;        /* 柿色 Kaki */
+      --amber: #c48a2d;         /* 山吹 Yamabuki */
+      --emerald: #467257;       /* 松葉 Matsuba */
+      --teal: #3d7680;          /* 浅葱 Asagi */
+      --cyan: #528273;          /* 青磁 Seiji */
+      --sky: #3b698a;           /* 熨斗目 Noshi */
+      --blue: #2e4b73;          /* 藍染 Ai */
+
+      /* 淡和纸底色（纯色） */
+      --indigo-soft: #eaeff5;
+      --violet-soft: #f0edf6;
+      --pink-soft: #f7eef0;
+      --rose-soft: #f8ecea;
+      --orange-soft: #f8efe9;
+      --amber-soft: #f8f2e4;
+      --emerald-soft: #eaf2ed;
+      --cyan-soft: #eaf2f0;
+      --sky-soft: #ebf1f5;
+
+      --shadow-sm: 0 1px 2px rgba(38, 37, 34, 0.05);
+      --shadow-md: 0 4px 12px rgba(38, 37, 34, 0.07);
+      --shadow-lg: 0 8px 20px rgba(38, 37, 34, 0.09);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --sidebar-w: 274px;
+      --font-sans: "Microsoft YaHei", "微软雅黑", "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "Microsoft YaHei", "微软雅黑", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* 抹茶竹青 Matcha */
+    [data-theme="matcha"] {
+      --bg: #f1f5f0;
+      --surface: #ffffff;
+      --surface-glass: #f1f5f0;
+      --surface-muted: #e5ece4;
+      --border: #cfdace;
+      --border-strong: #b4c5b2;
+      --text: #222b24;
+      --text-secondary: #48564b;
+      --text-muted: #768579;
+      --accent: #467257;
+      --accent-hover: #365943;
+    }
+
+    /* 樱纸薄红 Sakura */
+    [data-theme="sakura"] {
+      --bg: #faf3f2;
+      --surface: #ffffff;
+      --surface-glass: #faf3f2;
+      --surface-muted: #f2e6e5;
+      --border: #e3d2d0;
+      --border-strong: #cfb8b5;
+      --text: #2e2426;
+      --text-secondary: #5c4b4e;
+      --text-muted: #8c787c;
+      --accent: #a85463;
+      --accent-hover: #8d4351;
+    }
+
+    /* 墨染深色 Sumi Dark */
+    [data-theme="sumi"] {
+      --bg: #1c1e20;
+      --surface: #24272a;
+      --surface-glass: #1c1e20;
+      --surface-muted: #2d3135;
+      --border: #363b40;
+      --border-strong: #4a5057;
+      --text: #edeae4;
+      --text-secondary: #c5c0b7;
+      --text-muted: #8f8a82;
+      --accent: #5274a3;
+      --accent-hover: #6487b5;
+      --indigo-soft: #262e38;
+      --violet-soft: #2e2a38;
+      --pink-soft: #38282c;
+      --rose-soft: #3a2624;
+      --orange-soft: #382c24;
+      --amber-soft: #383122;
+      --emerald-soft: #233329;
+      --cyan-soft: #233330;
+      --sky-soft: #233038;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 14.5px;
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+    }
+    .sidebar-brand {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      color: #fff;
+      background: var(--accent);
+      margin-bottom: 8px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+
+    .deal-box {
+      margin: 10px 14px 4px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .deal-box label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .deal-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 14px;
+    }
+    .nav-cat {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 10px 10px 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+      transform: translateX(2px);
+    }
+    .nav-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      flex-shrink: 0;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+    }
+    .nav-btn.active {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-pill {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    /* Pure Solid Japanese Traditional Colors (和色純色) */
+    .g-blue   { background: #2e4b73; } /* 藍染 Ai */
+    .g-violet { background: #6a5d8f; } /* 桔梗 Kikyo */
+    .g-rose   { background: #b84a39; } /* 茜紅 Akane */
+    .g-teal   { background: #467257; } /* 松葉 Matsuba */
+    .g-amber  { background: #c48a2d; } /* 山吹 Yamabuki */
+    .g-sky    { background: #3d7680; } /* 浅葱 Asagi */
+    .g-mint   { background: #528273; } /* 青磁 Seiji */
+    .g-gold   { background: #8f6538; } /* 朽葉 Kuchiba */
+    .g-pink   { background: #b56576; } /* 薄紅 Usubeni */
+    .g-slate  { background: #3d4c52; } /* 鉄色 Tetsu */
+
+    /* Sidebar Progress Ring Footer */
+    .sidebar-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-muted);
+    }
+    .ring-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg { transform: rotate(-90deg); width: 44px; height: 44px; }
+    .ring-bg { fill: none; stroke: var(--border-strong); stroke-width: 4.5; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 113.1;
+      stroke-dashoffset: 113.1;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+    .ring-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Main Workspace */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .menu-btn {
+      display: none;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      min-width: 210px;
+      transition: all 0.15s;
+    }
+    .cmd-trigger:hover { border-color: var(--indigo); color: var(--text); }
+    .kbd {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .view-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .view-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .theme-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .t-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .t-dot:hover { transform: scale(1.15); }
+    .t-dot.active { border-color: var(--text); transform: scale(1.12); }
+    .t-kinari { background: #2e4b73; } /* 生成和纸・藍染 */
+    .t-matcha { background: #467257; } /* 抹茶・松葉 */
+    .t-sakura { background: #a85463; } /* 樱纸・蘇芳 */
+    .t-sumi   { background: #2b2d30; } /* 墨染暗色 */
+
+    /* Buttons (Pure Solid Flat) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-muted); }
+    .btn:active { transform: translateY(0); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-grad-violet {
+      border: 1px solid #6a5d8f;
+      color: #fff;
+      background: #6a5d8f;
+    }
+    .btn-grad-violet:hover { background: #594d7a; }
+    .btn-grad-emerald {
+      border: 1px solid #467257;
+      color: #fff;
+      background: #467257;
+    }
+    .btn-grad-emerald:hover { background: #385c46; }
+    .btn-grad-rose {
+      border: 1px solid #b84a39;
+      color: #fff;
+      background: #b84a39;
+    }
+    .btn-grad-rose:hover { background: #9c3d2e; }
+    .btn-grad-blue {
+      border: 1px solid #2e4b73;
+      color: #fff;
+      background: #2e4b73;
+    }
+    .btn-grad-blue:hover { background: #233b5c; }
+
+    /* Main Content Container */
+    .content {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 26px 84px;
+    }
+
+    /* Minimalist Solid Hero Banner (藍染純色) */
+    .aurora-hero {
+      position: relative;
+      border-radius: 14px;
+      padding: 26px 28px;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .aurora-hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .aurora-hero p {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-top: 8px;
+      max-width: 580px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .hero-glass-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s;
+    }
+    .hero-glass-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    .hero-glass-btn.solid { background: #fff; color: var(--accent); border-color: #fff; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-tile {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 11.5px; opacity: 0.85; }
+    .stat-val { font-size: 20px; font-weight: 900; margin-top: 2px; }
+    .stat-sub { font-size: 11px; opacity: 0.82; }
+
+    /* Sections & Tab Mode Visibility */
+    .section {
+      margin-bottom: 30px;
+      scroll-margin-top: 74px;
+      animation: fadeUp 0.25s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    body.tab-mode .section { display: none; }
+    body.tab-mode .section.active-tab { display: block; }
+    body.tab-mode .aurora-hero.hide-on-inner { display: none; }
+
+    .sec-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+    .sec-banner-left { display: flex; align-items: center; gap: 14px; }
+    .sec-banner-icon {
+      width: 44px; height: 44px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .sec-banner h2 { font-size: 19px; font-weight: 900; line-height: 1.25; }
+    .sec-banner p { font-size: 13px; opacity: 0.92; margin-top: 2px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    /* Bento Rainbow Pipeline */
+    .bento-pipe {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .pipe-tile {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.2s cubic-bezier(.4,0,.2,1);
+    }
+    .pipe-tile::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--tile-grad);
+    }
+    .pipe-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .pipe-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .pipe-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--tile-grad);
+    }
+    .pipe-pct {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .pipe-tile.done .pipe-pct { color: var(--emerald); }
+    .pipe-name { font-size: 14.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .pipe-desc { font-size: 12.2px; color: var(--text-muted); line-height: 1.45; }
+    .mini-bar {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 11px;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tile-grad);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Risk Radar Widget */
+    .radar-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .signal-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sig-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+    .sig-chip:hover { border-color: var(--rose); }
+    .sig-chip.active-red {
+      background: #b84a39;
+      border-color: #b84a39;
+      color: #fff;
+    }
+    .sig-chip.active-amber {
+      background: #c48a2d;
+      border-color: #c48a2d;
+      color: #fff;
+    }
+
+    .verdict-box {
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid;
+      transition: all 0.2s ease;
+    }
+    .verdict-green { background: var(--emerald-soft); border-color: #467257; }
+    .verdict-amber { background: var(--amber-soft); border-color: #c48a2d; }
+    .verdict-red   { background: var(--rose-soft); border-color: #b84a39; }
+    .verdict-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .verdict-green .verdict-light { color: #467257; }
+    .verdict-amber .verdict-light { color: #a6711e; }
+    .verdict-red   .verdict-light { color: #b84a39; }
+    .verdict-meter {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .verdict-meter-fill {
+      height: 100%;
+      width: 12%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .field input[type="text"], .field input[type="number"], .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px var(--indigo-soft);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--violet);
+      cursor: pointer;
+    }
+
+    /* Code / Output Box */
+    .code-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 15px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    /* Brand Intake Interactive Cards */
+    .intake-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 14px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .intake-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .intake-card.has-it {
+      background: var(--emerald-soft);
+      border-color: #467257;
+    }
+    .intake-status {
+      position: absolute;
+      top: 10px; right: 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: #c26a3b;
+    }
+    .intake-card.has-it .intake-status {
+      background: #467257;
+      color: #fff;
+    }
+    .intake-card input { width: 17px; height: 17px; margin-top: 2px; accent-color: #467257; flex-shrink: 0; }
+
+    /* Pills & Tabs */
+    .pill-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s;
+    }
+    .pill-tab.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Stage Accordions (Color Coded) */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--stage-color, var(--indigo));
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+    .stage-card:hover { box-shadow: var(--shadow-md); }
+    .stage-head {
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .stage-head:hover { background: var(--surface-muted); }
+    .stage-num-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--stage-grad);
+      flex-shrink: 0;
+    }
+    .stage-body {
+      display: none;
+      padding: 4px 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .stage-card.open .stage-body { display: block; padding-top: 12px; }
+    .stage-card.open .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.2s; color: var(--text-muted); }
+
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .chk-row:hover { background: var(--surface-muted); }
+    .chk-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--stage-color, var(--indigo)); flex-shrink: 0; cursor: pointer; }
+    .chk-row.checked .chk-main { text-decoration: line-through; color: var(--text-muted); }
+    .chk-note { display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Tables & View Simulator */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-weight: 800;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .col-hidden-preview {
+      background: var(--rose-soft);
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+    .hide-client-col { display: none; }
+
+    /* WeChat Live Preview Phone Frame */
+    .wechat-preview {
+      background: #ededed;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      padding: 16px;
+      color: #111;
+    }
+    [data-theme="cyber"] .wechat-preview { background: #1a2234; color: #f1f5f9; }
+    .wx-header {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+    .wx-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .wx-avatar {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .wx-bubble {
+      position: relative;
+      background: #dce8d5;
+      color: #262522;
+      border: 1px solid #c4d6ba;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.2px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 100%;
+      flex: 1;
+    }
+    [data-theme="sumi"] .wechat-preview { background: #1c1e20; color: #edeae4; }
+    [data-theme="sumi"] .wx-bubble { background: #2c3d30; color: #e6efe8; border-color: #3d5443; }
+
+    /* Calculator Visual Stacked Bar */
+    .stack-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-muted);
+      margin: 14px 0 10px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .stack-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 12px; opacity: 0.9; }
+    .kpi-val { font-size: 23px; font-weight: 900; margin: 2px 0; }
+    .kpi-sub { font-size: 11.5px; opacity: 0.88; }
+
+    /* Colored Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .b-red    { background: var(--rose-soft); color: var(--rose); }
+    .b-amber  { background: var(--amber-soft); color: #a6711e; }
+    .b-green  { background: var(--emerald-soft); color: #467257; }
+    .b-blue   { background: var(--sky-soft); color: var(--sky); }
+    .b-violet { background: var(--violet-soft); color: var(--violet); }
+    .b-pink   { background: var(--pink-soft); color: var(--pink); }
+
+    /* Colorful Pitfall Cards */
+    .pit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--pit-color);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .pit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    /* Command Palette Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 10vh;
+    }
+    .modal-bg.show { display: flex; }
+    .cmd-modal {
+      width: 92%;
+      max-width: 580px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+    .cmd-input-wrap {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cmd-input-wrap input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .cmd-list {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .cmd-item:hover { background: var(--indigo-soft); color: var(--indigo); }
+
+    /* Toast & Confetti */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #262522;
+      color: #f6f3ec;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 14px;
+      top: -20px;
+      z-index: 130;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: fall 1.8s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 35;
+    }
+    .overlay.show { display: block; }
+
+    @media (max-width: 980px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-left: 0; }
+      .menu-btn { display: inline-flex; }
+      .hero-grid, .radar-wrap, .grid-2, .grid-3, .grid-4, .form-grid, .kpi-row { grid-template-columns: 1fr; }
+      .bento-pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .content { padding: 16px 14px 70px; }
+      .topbar { padding: 10px 14px; }
+      .cmd-trigger { min-width: 150px; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .btn, .pill-tabs, .view-switch { display: none !important; }
+      .main-wrap { margin-left: 0; }
+      body.tab-mode .section { display: block !important; }
+      .stage-body, .tab-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body class="tab-mode">
+  <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+
+  <!-- Command Palette -->
+  <div class="modal-bg" id="cmdModal" onclick="if(event.target===this) closeCmd()">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <span>🔍</span>
+        <input id="cmdInput" type="text" placeholder="输入关键词跳转模块或执行快捷动作（如：尽调、京灵、CSV、话术）..." oninput="renderCmdList()" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-chip">✨ X / YouTube AI 赛道 Pro</div>
+        <div class="brand-title">商单接单 & 飞书组局工作台</div>
+      </div>
+
+      <div class="deal-box">
+        <label>当前正在跟进的商单名（自动保存）</label>
+        <input id="currentDealName" type="text" placeholder="点此输入，如：某AI视频工具商单" oninput="saveDealName()" />
+      </div>
+
+      <nav class="nav-scroll" id="navScroll">
+        <div class="nav-cat">总览与自动化引擎</div>
+        <button class="nav-btn active" data-sec="sec-overview" onclick="goSec('sec-overview')">
+          <span class="nav-icon g-blue">🗺️</span>全景 8 阶段看板<span class="nav-pill" id="navOverviewPill">0%</span>
+        </button>
+        <button class="nav-btn" data-sec="sec-skill-hub" onclick="goSec('sec-skill-hub')">
+          <span class="nav-icon g-violet">⚡</span>一条龙 Skill 召唤台<span class="nav-pill">AI</span>
+        </button>
+
+        <div class="nav-cat">风控与甲方对齐</div>
+        <button class="nav-btn" data-sec="sec-due-diligence" onclick="goSec('sec-due-diligence')">
+          <span class="nav-icon g-rose">🛡️</span>AI 灰产尽调 & 雷达<span class="nav-pill" id="navRiskPill">绿灯</span>
+        </button>
+        <button class="nav-btn" data-sec="sec-brand-intake" onclick="goSec('sec-brand-intake')">
+          <span class="nav-icon g-teal">📋</span>品牌方必填信息清单<span class="nav-pill" id="navIntakePill">缺6项</span>
+        </button>
+
+        <div class="nav-cat">个人接单执行</div>
+        <button class="nav-btn" data-sec="sec-personal-sop" onclick="goSec('sec-personal-sop')">
+          <span class="nav-icon g-amber">✅</span>个人接单 8 步清单
+        </button>
+
+        <div class="nav-cat">飞书组局分单</div>
+        <button class="nav-btn" data-sec="sec-feishu-group" onclick="goSec('sec-feishu-group')">
+          <span class="nav-icon g-sky">🤝</span>盈利抽佣 vs 公益模式
+        </button>
+        <button class="nav-btn" data-sec="sec-feishu-table" onclick="goSec('sec-feishu-table')">
+          <span class="nav-icon g-mint">📊</span>飞书 14 字段 & CSV
+        </button>
+        <button class="nav-btn" data-sec="sec-feishu-flow" onclick="goSec('sec-feishu-flow')">
+          <span class="nav-icon g-pink">📣</span>3 版群发 & 微信预览
+        </button>
+
+        <div class="nav-cat">速算与防踩坑</div>
+        <button class="nav-btn" data-sec="sec-calculator" onclick="goSec('sec-calculator')">
+          <span class="nav-icon g-gold">💰</span>报价 & 抽佣可视化
+        </button>
+        <button class="nav-btn" data-sec="sec-pitfalls" onclick="goSec('sec-pitfalls')">
+          <span class="nav-icon g-slate">🚨</span>高频避坑 10 大红线
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 44 44">
+            <circle class="ring-bg" cx="22" cy="22" r="18"/>
+            <circle class="ring-fg" id="ringFg" cx="22" cy="22" r="18"/>
+          </svg>
+          <div class="ring-num" id="ringNum">0%</div>
+        </div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:12.5px; font-weight:800;">商单执行完成度</div>
+          <div style="font-size:11.5px; color:var(--text-muted);" id="ringSub">已完成 0 / 30 项</div>
+        </div>
+        <button class="btn btn-sm" onclick="resetChecklist()" title="清空勾选开启新单">↺</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" onclick="toggleSidebar(true)">☰ 菜单</button>
+          <button class="cmd-trigger" onclick="openCmd()">
+            <span>🔍 快速搜索 / 快捷动作...</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <div class="view-switch" title="切换聚焦分页模式或长卷全景模式">
+            <button id="btnModeTab" class="active" onclick="setLayoutMode('tab')">🗂️ 聚焦工作台</button>
+            <button id="btnModeAll" onclick="setLayoutMode('all')">📜 全景长卷</button>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="theme-dots" title="一键切换日式纯色主题">
+            <button class="t-dot t-kinari active" data-t="kinari" onclick="setTheme('kinari')" title="生成和纸・藍染（默认）"></button>
+            <button class="t-dot t-matcha" data-t="matcha" onclick="setTheme('matcha')" title="抹茶竹青・松葉"></button>
+            <button class="t-dot t-sakura" data-t="sakura" onclick="setTheme('sakura')" title="樱纸薄红・蘇芳"></button>
+            <button class="t-dot t-sumi" data-t="sumi" onclick="setTheme('sumi')" title="墨染深色・Sumi"></button>
+          </div>
+          <button class="btn btn-sm" onclick="window.print()">🖨️ PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Aurora Hero -->
+        <div class="aurora-hero" id="heroBanner">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-tag">🚀 X（Twitter）中文区 & YouTube AI 赛道全链路指挥台</div>
+              <h1>防灰产尽调 · 个人接单 · 飞书组局分单</h1>
+              <p>
+                集成了 <strong>AI 灰产风控雷达</strong>、<strong>品牌方缺项追问话术</strong>、<strong>京灵等灵工平台 & Web3 黑白名单筛选</strong>、<strong>飞书 14 字段一键 CSV</strong>、<strong>微信群聊气泡实时预览</strong> 与 <strong>x-ai-sponsorship-ops 一条龙 Skill</strong>。
+              </p>
+              <div class="hero-actions">
+                <button class="hero-glass-btn solid" onclick="goSec('sec-skill-hub')">⚡ 召唤一条龙 Skill</button>
+                <button class="hero-glass-btn" onclick="goSec('sec-due-diligence')">🛡️ 测灰产风险雷达</button>
+                <button class="hero-glass-btn" onclick="goSec('sec-feishu-flow')">📣 生成群发话术</button>
+                <button class="hero-glass-btn" onclick="downloadFeishuCSV()">⬇️ 下载飞书 CSV</button>
+              </div>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-tile">
+                <div class="stat-label">本单 SOP 进度</div>
+                <div class="stat-val" id="heroProgress">0%</div>
+                <div class="stat-sub" id="heroProgressSub">0 / 30 步已勾选</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">风控雷达评级</div>
+                <div class="stat-val" id="heroRisk">🟢 绿灯</div>
+                <div class="stat-sub" id="heroRiskSub">未检出高危红线</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">甲方信息缺口</div>
+                <div class="stat-val" id="heroMissing">6 大类</div>
+                <div class="stat-sub">可一键生成追问话术</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">团单预估毛利</div>
+                <div class="stat-val" id="heroProfit">450 USD</div>
+                <div class="stat-sub">同步自抽佣速算器</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================
+             01. OVERVIEW PIPELINE
+        ============================================== -->
+        <section class="section active-tab" id="sec-overview">
+          <div class="sec-banner g-blue">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">🗺️</div>
+              <div>
+                <h2>01｜商单全景 8 阶段彩色看板</h2>
+                <p>点击任意彩色卡片，直接跳转对应阶段清单开始勾选执行</p>
+              </div>
+            </div>
+            <button class="hero-glass-btn" onclick="goSec('sec-personal-sop')">进入完整清单 →</button>
+          </div>
+
+          <div class="bento-pipe" id="bentoPipe"></div>
+        </section>
+
+        <!-- ==============================================
+             02. ONE-STOP SKILL HUB
+        ============================================== -->
+        <section class="section" id="sec-skill-hub">
+          <div class="sec-banner g-violet">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">⚡</div>
+              <div>
+                <h2>02｜一条龙自动化 Skill：<code>x-ai-sponsorship-ops</code></h2>
+                <p>本机已安装：<code>~/.agents/skills/x-ai-sponsorship-ops/</code>，把线索贴进来一键生成召唤指令</p>
+              </div>
+            </div>
+            <button class="hero-glass-btn solid" style="color:#6a5d8f;" onclick="copyText('skillCmdOutput', '已复制 Skill 召唤指令！发给 Agent 即可一条龙跑完')">📋 复制召唤指令</button>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="card" style="margin:0; border-top:4px solid var(--rose); padding:15px;">
+              <span class="badge b-red">产出 1</span>
+              <div style="font-weight:800; margin:6px 0 4px;">联网 AI 尽调报告</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">查实体、口碑、套壳/灰产/木马；红灯自动熔断并附拒单话术。</div>
+            </div>
+            <div class="card" style="margin:0; border-top:4px solid var(--teal); padding:15px;">
+              <span class="badge b-green">产出 2</span>
+              <div style="font-weight:800; margin:6px 0 4px;">甲方补信息中英话术</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">核对测试号、黑白名单、京灵等灵工平台与打款周期，缺啥问啥。</div>
+            </div>
+            <div class="card" style="margin:0; border-top:4px solid var(--sky); padding:15px;">
+              <span class="badge b-blue">产出 3</span>
+              <div style="font-weight:800; margin:6px 0 4px;">飞书 14+8 字段 CSV</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">自动运行 Python 脚本导出建表文件，30 秒拿到飞书收集表链接。</div>
+            </div>
+            <div class="card" style="margin:0; border-top:4px solid var(--pink); padding:15px;">
+              <span class="badge b-pink">产出 4</span>
+              <div style="font-weight:800; margin:6px 0 4px;">3 套群发招募话术</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">大群正式公告 / 极简快讯 / 头部 1v1 私聊，自带裂变转介绍尾注。</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">🚀 拼装你的 Skill 召唤指令</div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-sm" onclick="fillDemoSkill()">填入实战示例</button>
+                <button class="btn btn-sm btn-grad-violet" onclick="copyText('skillCmdOutput', '已复制 Skill 指令！')">📋 一键复制</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field" style="grid-column:1/-1;">
+                <label>粘贴品牌方 / 中介发来的原始信息（邮件、微信截图文字、官网或 Brief）</label>
+                <textarea id="skLead" rows="3" placeholder="把品牌方/中介说的话直接贴在这里..." oninput="updateSkillCommand()"></textarea>
+              </div>
+              <div class="field">
+                <label>本次合作模式</label>
+                <select id="skMode" onchange="updateSkillCommand()">
+                  <option value="group_profit">社群组局 · 盈利统筹（抽佣 15%，对外隐藏隐私列）</option>
+                  <option value="group_nonprofit">社群组局 · 公益互助（0 抽佣，仅撮合免责）</option>
+                  <option value="solo">个人单接（不需要飞书报名表与群发）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>已有飞书报名链接（选填，留空则让 Skill 自动生成 CSV）</label>
+                <input id="skFeishuLink" type="text" placeholder="https://xxx.feishu.cn/share/base/form/..." oninput="updateSkillCommand()" />
+              </div>
+            </div>
+
+            <div class="code-box" id="skillCmdOutput"></div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             03. AI DUE DILIGENCE + RISK RADAR
+        ============================================== -->
+        <section class="section" id="sec-due-diligence">
+          <div class="sec-banner g-rose">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">🛡️</div>
+              <div>
+                <h2>03｜接单前 AI 灰产 / 套壳尽调 & 风险快筛雷达</h2>
+                <p>X 和 YouTube 商单鱼龙混杂，先点选风险信号快筛，再一键复制 Prompt 丢给联网 AI 背调</p>
+              </div>
+            </div>
+            <button class="hero-glass-btn" onclick="resetRadar()">重置雷达</button>
+          </div>
+
+          <!-- Interactive Risk Radar -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">📡 10 秒风险快筛雷达（点击对方出现的任意特征，实时变色预警）</div>
+            </div>
+            <div class="radar-wrap">
+              <div>
+                <div style="font-size:12px; font-weight:800; color:var(--rose); margin-bottom:8px;">🔴 高危红线信号（命中 1 条直接亮红灯）</div>
+                <div class="signal-grid" id="redSignals" style="margin-bottom:14px;"></div>
+
+                <div style="font-size:12px; font-weight:800; color:#a6711e; margin-bottom:8px;">🟡 警惕黄灯信号（命中需亲自实测 20 分钟 + 核查退订）</div>
+                <div class="signal-grid" id="amberSignals"></div>
+              </div>
+
+              <div class="verdict-box verdict-green" id="verdictBox">
+                <div>
+                  <div class="verdict-light" id="verdictTitle">🟢 绿灯 · 暂未命中风险</div>
+                  <div class="verdict-meter">
+                    <div class="verdict-meter-fill" id="verdictFill" style="background:#467257;"></div>
+                  </div>
+                  <p id="verdictDesc" style="font-size:13px; color:var(--text-secondary);">
+                    当前未点选任何高危信号。仍建议用下方 Prompt 丢给联网 AI 做 3 分钟主体与口碑复核。
+                  </p>
+                </div>
+                <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-sm btn-grad-rose" onclick="quickCopyReject('zh')">复制中文拒单话术</button>
+                  <button class="btn btn-sm" onclick="quickCopyReject('en')">Copy EN Pass</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Prompt Builder -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">🤖 联网 AI 尽调 Prompt 生成器（推荐丢给 Perplexity / Grok / Gemini / ChatGPT Search）</div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-sm" onclick="fillDemoDD()">填入灰产测试例</button>
+                <button class="btn btn-sm btn-grad-rose" onclick="copyText('ddPromptOutput', '已复制 6 维度 AI 尽调 Prompt！')">📋 复制 Prompt</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>品牌 / 产品名称</label>
+                <input id="ddBrand" type="text" placeholder="例如：NovaAI Video" oninput="updateDDPrompt()" />
+              </div>
+              <div class="field">
+                <label>官网域名 / 商店链接</label>
+                <input id="ddDomain" type="text" placeholder="例如：https://example-ai.io" oninput="updateDDPrompt()" />
+              </div>
+              <div class="field">
+                <label>公司法律主体（从官网隐私政策找）</label>
+                <input id="ddEntity" type="text" placeholder="例如：XX Labs Pte. Ltd. / 未写明" oninput="updateDDPrompt()" />
+              </div>
+              <div class="field">
+                <label>发件邮箱 / 联系渠道</label>
+                <input id="ddEmail" type="text" placeholder="例如：bd@example-ai.io 或 中介微信" oninput="updateDDPrompt()" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label>对方推广诉求 & 要求动作</label>
+                <input id="ddGoal" type="text" placeholder="例如：发 1 条 X 实测视频 + 评论区挂链接" oninput="updateDDPrompt()" />
+              </div>
+            </div>
+            <div class="code-box" id="ddPromptOutput"></div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             04. BRAND INTAKE CHECKLIST
+        ============================================== -->
+        <section class="section" id="sec-brand-intake">
+          <div class="sec-banner g-teal">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">📋</div>
+              <div>
+                <h2>04｜需要品牌方 / 中介提供哪些信息（动态缺项追问）</h2>
+                <p>点选甲方「已经给过」的彩色卡片，下方自动过滤、只生成缺失项的中英追问话术</p>
+              </div>
+            </div>
+            <button class="hero-glass-btn" onclick="clearBrandIntake()">全部重置为待追问</button>
+          </div>
+
+          <div class="grid-3" id="intakeCardsWrap" style="margin-bottom:16px;">
+            <label class="intake-card" data-key="product">
+              <span class="intake-status">待追问</span>
+              <input type="checkbox" class="intake-chk" data-key="product" onchange="updateBrandIntakeReply()" />
+              <div>
+                <div style="font-weight:800; font-size:14px;">1. 主体、官网与 Pro 测试号</div>
+                <div style="font-size:12.2px; color:var(--text-muted); margin-top:3px;">法律主体、官网、官号 @handle、免费 Pro 测试账号/额度</div>
+              </div>
+            </label>
+
+            <label class="intake-card" data-key="format">
+              <span class="intake-status">待追问</span>
+              <input type="checkbox" class="intake-chk" data-key="format" onchange="updateBrandIntakeReply()" />
+              <div>
+                <div style="font-weight:800; font-size:14px;">2. 推广形式、加项与发布日</div>
+                <div style="font-size:12.2px; color:var(--text-muted); margin-top:3px;">短推/Thread/长文/视频、预计上线日（含时区）、置顶/投流</div>
+              </div>
+            </label>
+
+            <label class="intake-card" data-key="angle">
+              <span class="intake-status">待追问</span>
+              <input type="checkbox" class="intake-chk" data-key="angle" onchange="updateBrandIntakeReply()" />
+              <div>
+                <div style="font-weight:800; font-size:14px;">3. 核心卖点、UTM 与评论挂链</div>
+                <div style="font-size:12.2px; color:var(--text-muted); margin-top:3px;">1–2 个主推痛点、UTM 链接/折扣码、确认放评论区第 1 条</div>
+              </div>
+            </label>
+
+            <label class="intake-card" data-key="budget">
+              <span class="intake-status">待追问</span>
+              <input type="checkbox" class="intake-chk" data-key="budget" onchange="updateBrandIntakeReply()" />
+              <div>
+                <div style="font-weight:800; font-size:14px;">4. 预算、灵工平台与结算周期</div>
+                <div style="font-size:12.2px; color:var(--text-muted); margin-top:3px;">京灵等国内灵工平台（含大陆实名/含税）、预付或发后 T+7 工作日</div>
+              </div>
+            </label>
+
+            <label class="intake-card" data-key="review">
+              <span class="intake-status">待追问</span>
+              <input type="checkbox" class="intake-chk" data-key="review" onchange="updateBrandIntakeReply()" />
+              <div>
+                <div style="font-weight:800; font-size:14px;">5. 审稿边界与合规标注</div>
+                <div style="font-size:12.2px; color:var(--text-muted); margin-top:3px;">仅限 1–2 轮事实修改、24h 审稿时效、是否需标 #ad</div>
+              </div>
+            </label>
+
+            <label class="intake-card" data-key="group">
+              <span class="intake-status">待追问</span>
+              <input type="checkbox" class="intake-chk" data-key="group" onchange="updateBrandIntakeReply()" />
+              <div>
+                <div style="font-weight:800; font-size:14px;">6. 账号黑白名单与裂变推荐</div>
+                <div style="font-size:12.2px; color:var(--text-muted); margin-top:3px;">优先 AI 视频/剪辑/编程，是否排除 Web3/币圈，是否欢迎转介绍</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="pill-tabs" style="margin:0;" id="intakeTabs">
+                <button class="pill-tab active" onclick="setIntakeMode('zh', this)">🇨🇳 中文追问缺项</button>
+                <button class="pill-tab" onclick="setIntakeMode('en', this)">🌐 English Follow-up</button>
+                <button class="pill-tab" onclick="setIntakeMode('reject_zh', this)">🚫 红灯婉拒（中）</button>
+                <button class="pill-tab" onclick="setIntakeMode('reject_en', this)">🚫 红灯婉拒（EN）</button>
+              </div>
+              <button class="btn btn-sm btn-grad-emerald" onclick="copyText('intakeReplyOutput', '已复制发给品牌方的话术！')">📋 一键复制话术</button>
+            </div>
+            <div class="code-box" id="intakeReplyOutput"></div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             05. PERSONAL 8-STAGE CHECKLIST
+        ============================================== -->
+        <section class="section" id="sec-personal-sop">
+          <div class="sec-banner g-amber">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">✅</div>
+              <div>
+                <h2>05｜个人接单 8 步彩虹执行清单</h2>
+                <p>每接一单边做边勾选，进度自动存在本地；全部勾完触发彩带庆祝 🎉</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="hero-glass-btn" onclick="expandAllStages()">展开 / 收起全部</button>
+              <button class="hero-glass-btn" onclick="resetChecklist()">重置新单</button>
+            </div>
+          </div>
+
+          <div id="stagesContainer"></div>
+        </section>
+
+        <!-- ==============================================
+             06. GROUP CAMPAIGN MODES
+        ============================================== -->
+        <section class="section" id="sec-feishu-group">
+          <div class="sec-banner g-sky">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">🤝</div>
+              <div>
+                <h2>06｜飞书组局分单：盈利抽佣 vs 公益互助双模式</h2>
+                <p>张罗大家填飞书报名表前，先定清楚这次是「抽佣统筹」还是「0 抽佣撮合」，杜绝事后扯皮</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="card" style="margin:0; border-top:5px solid var(--emerald);">
+              <div class="card-head">
+                <div class="card-title">🌱 模式 A：公益 / 互助分单（0 抽佣）</div>
+                <span class="badge b-green">轻量攒人脉</span>
+              </div>
+              <ul style="padding-left:18px; color:var(--text-secondary); font-size:13.6px;">
+                <li style="margin-bottom:7px;"><strong>报价与结算：</strong>0 抽成，博主填实价；甲方选人后拉群由双方直连确认条款与打款。</li>
+                <li style="margin-bottom:7px;"><strong>团长底线：</strong>哪怕不盈利，也必须先过一遍 <strong>AI 灰产尽调</strong>，绝不把骗子/套壳单甩进群。</li>
+                <li style="margin-bottom:7px;"><strong>免责声明：</strong>招募公告与飞书勾选写清「仅做信息撮合，不对甲方回款与产品做兜底」。</li>
+                <li><strong>裂变价值：</strong>顺手收集「推荐人」，自己档期撞车也能把优质甲方盘活成圈内人情。</li>
+              </ul>
+            </div>
+
+            <div class="card" style="margin:0; border-top:5px solid var(--violet);">
+              <div class="card-head">
+                <div class="card-title">💼 模式 B：商业团长模式（抽佣 10%–20%）</div>
+                <span class="badge b-violet">稳赚服务费</span>
+              </div>
+              <ul style="padding-left:18px; color:var(--text-secondary); font-size:13.6px;">
+                <li style="margin-bottom:7px;"><strong>报价机制：</strong>表里让博主填「到手净价」，对外视图用公式 <code>=净价 * 1.15</code> 报打包价。</li>
+                <li style="margin-bottom:7px;"><strong>防跳单铁律：</strong>给甲方的推荐表<strong>必须隐藏微信号/邮箱列</strong>，全程由团长统一对接。</li>
+                <li style="margin-bottom:7px;"><strong>资金风控：</strong>陌生甲方先收 50%–100% 定金再开工；大厂走京灵等平台需明确 T+7 工作日节点。</li>
+                <li><strong>口碑核心：</strong>收到甲方款后 <strong>24–48h 内</strong> 痛快分账并私发截图，绝不压博主尾款。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             07. FEISHU 14 FIELDS + VIEW SIMULATOR + CSV
+        ============================================== -->
+        <section class="section" id="sec-feishu-table">
+          <div class="sec-banner g-mint">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">📊</div>
+              <div>
+                <h2>07｜飞书多维表格「14 报名字段 + 8 执行看板」</h2>
+                <p>支持「团长内部视图 vs 甲方防跳单视图」实时预览切换，并按自定义参数一键导出飞书建表 CSV</p>
+              </div>
+            </div>
+            <button class="hero-glass-btn solid" style="color:#467257;" onclick="downloadFeishuCSV()">⬇️ 一键导出飞书 CSV</button>
+          </div>
+
+          <!-- Custom CSV Export Bar -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">⚙️ 自定义本次导出 CSV 参数（直接拖进飞书多维表格即可一键建表）</div>
+              <button class="btn btn-sm btn-grad-emerald" onclick="downloadFeishuCSV()">⬇️ 生成并下载 .csv</button>
+            </div>
+            <div class="grid-4">
+              <div class="field">
+                <label>商单项目名</label>
+                <input id="csvCampaign" type="text" value="AI视频工具商单" />
+              </div>
+              <div class="field">
+                <label>组局模式</label>
+                <select id="csvMode">
+                  <option value="profit">盈利统筹（含对外加价列）</option>
+                  <option value="nonprofit">公益互助（0 抽佣原价）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>抽佣比例（%）</label>
+                <input id="csvMargin" type="number" value="15" min="0" max="50" />
+              </div>
+              <div class="field">
+                <label>默认币种</label>
+                <select id="csvCurrency">
+                  <option value="RMB">RMB（人民币/京灵）</option>
+                  <option value="USD">USD（美元/Wise）</option>
+                  <option value="USDT">USDT</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live View Simulator -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">👁️ 防跳单视角模拟（直观感受飞书「对外视图」如何隐藏隐私）</div>
+              <div class="pill-tabs" style="margin:0;">
+                <button class="pill-tab active" onclick="setFeishuPreview('admin', this)">🔐 团长完整视图</button>
+                <button class="pill-tab" onclick="setFeishuPreview('client', this)">🛡️ 发给甲方的防跳单视图</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="feishuPreviewTable">
+                <thead>
+                  <tr>
+                    <th>博主昵称</th>
+                    <th class="sensitive-col">联系微信/飞书（隐私）</th>
+                    <th>账号主页</th>
+                    <th>细分垂类（黑白名单）</th>
+                    <th>30天均曝</th>
+                    <th class="sensitive-col">博主到手净价（隐私）</th>
+                    <th>对外提报报价</th>
+                    <th>灵工平台/收款支持</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AlexAI实测</strong></td>
+                    <td class="sensitive-col"><code>wx_alex_88</code></td>
+                    <td>x.com/alex_ai</td>
+                    <td><span class="badge b-green">AI视频生成/剪辑</span></td>
+                    <td>24,000</td>
+                    <td class="sensitive-col">2,000 RMB</td>
+                    <td><strong style="color:var(--indigo);">2,300 RMB</strong></td>
+                    <td>支持京灵平台 / 微信</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Luna出海笔记</strong></td>
+                    <td class="sensitive-col"><code>luna_feishu</code></td>
+                    <td>x.com/luna_dev</td>
+                    <td><span class="badge b-blue">AI编程/效率工具</span></td>
+                    <td>15,500</td>
+                    <td class="sensitive-col">1,500 RMB</td>
+                    <td><strong style="color:var(--indigo);">1,725 RMB</strong></td>
+                    <td>仅 Wise / USDT（海外华人）</td>
+                  </tr>
+                  <tr style="opacity:0.55;">
+                    <td><s>某币圈大V</s></td>
+                    <td class="sensitive-col"><code>web3_kol</code></td>
+                    <td>x.com/web3_demo</td>
+                    <td><span class="badge b-red">含 Web3/币圈（已剔除）</span></td>
+                    <td>50,000</td>
+                    <td class="sensitive-col">3,000 RMB</td>
+                    <td>—</td>
+                    <td>已按甲方黑名单自动过滤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 14 Fields Spec -->
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div style="padding:14px 18px; border-bottom:1px solid var(--border); font-weight:800; font-size:14.5px;">
+              📑 飞书收集表 14 个标准字段明细（外加 8 列内部执行看板字段）
+            </div>
+            <div class="table-wrap" style="border:none;">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>字段名称</th><th>类型</th><th>标签</th><th>作用与防坑说明</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td><strong>博主昵称 / 称呼</strong></td><td>文本</td><td><span class="badge b-red">必填</span></td><td>群内与推荐表识别名</td></tr>
+                  <tr><td>2</td><td><strong>联系微信 / 飞书号</strong></td><td>文本</td><td><span class="badge b-amber">对外隐藏</span></td><td>盈利模式导出给甲方时务必隐藏防跳单</td></tr>
+                  <tr><td>3</td><td><strong>主阵地平台</strong></td><td>多选</td><td><span class="badge b-red">必填</span></td><td>X 中文区 / X 英文区 / YouTube / 公众号 / 小红书</td></tr>
+                  <tr><td>4</td><td><strong>账号主页链接</strong></td><td>超链接</td><td><span class="badge b-red">必填</span></td><td>核验内容质量与真实互动</td></tr>
+                  <tr><td>5</td><td><strong>账号细分垂类（黑白名单）</strong></td><td>多选</td><td><span class="badge b-violet">核心筛查</span></td><td>AI 视频剪辑 / AI 编程 / AI 资讯 / <strong>是否含 Web3 或币圈内容</strong></td></tr>
+                  <tr><td>6</td><td><strong>当前粉丝量</strong></td><td>数字</td><td><span class="badge b-red">必填</span></td><td>按量级梯度打包</td></tr>
+                  <tr><td>7</td><td><strong>近 30 天单条平均曝光</strong></td><td>数字</td><td><span class="badge b-red">必填</span></td><td>AI 赛道甲方最核心指标（Avg. Views）</td></tr>
+                  <tr><td>8</td><td><strong>擅长内容形式</strong></td><td>多选</td><td><span class="badge b-red">必填</span></td><td>短推图文 / Thread / 长文 / 实测短视频 / YouTube</td></tr>
+                  <tr><td>9</td><td><strong>单次参考报价（到手净价）</strong></td><td>文本</td><td><span class="badge b-amber">对外隐藏</span></td><td>盈利模式通过公式列 <code>=净价*(1+抽佣%)</code> 自动生成对外价</td></tr>
+                  <tr><td>10</td><td><strong>是否接受置换 / 佣金</strong></td><td>单选</td><td><span class="badge b-blue">选填</span></td><td>仅纯坑位费 / 可保底+CPS / 测完再谈</td></tr>
+                  <tr><td>11</td><td><strong>收款方式与灵工平台支持</strong></td><td>多选</td><td><span class="badge b-pink">必查</span></td><td><strong>国内灵工平台（京灵/云账户，需大陆实名）</strong> / 微信 / 对公 / Wise / USDT</td></tr>
+                  <tr><td>12</td><td><strong>代表性商单或爆款链接</strong></td><td>文本</td><td><span class="badge b-blue">选填</span></td><td>提升甲方翻牌率</td></tr>
+                  <tr><td>13</td><td><strong>推荐人昵称（裂变转介绍）</strong></td><td>文本</td><td><span class="badge b-green">裂变加分</span></td><td>顺手激励同赛道华语博主互推</td></tr>
+                  <tr><td>14</td><td><strong>合作规则确认勾选</strong></td><td>复选</td><td><span class="badge b-red">必填</span></td><td>数据真实 + 知晓抽佣/公益模式与结算周期（如 T+7 工作日）</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             08. 3-VERSION BROADCAST + WECHAT LIVE PREVIEW
+        ============================================== -->
+        <section class="section" id="sec-feishu-flow">
+          <div class="sec-banner g-pink">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">📣</div>
+              <div>
+                <h2>08｜3 套群发招募话术 & 微信群聊实时预览</h2>
+                <p>左侧改参数，右侧直接像真实微信群聊气泡一样所见即所得，一键复制直接发群</p>
+              </div>
+            </div>
+            <button class="hero-glass-btn solid" style="color:#b56576;" onclick="copyText('recruitOutput', '已复制当前版本群发话术！')">📋 复制群发话术</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="pill-tabs" style="margin:0;">
+                <button class="pill-tab active" onclick="setRecruitVariant('formal', this)">📢 版本 A：大群正式公告</button>
+                <button class="pill-tab" onclick="setRecruitVariant('short', this)">⚡ 版本 B：极简快讯 / 朋友圈</button>
+                <button class="pill-tab" onclick="setRecruitVariant('vip', this)">💌 版本 C：头部 1v1 私聊</button>
+              </div>
+              <button class="btn btn-sm btn-grad-violet" onclick="copyText('recruitOutput', '已复制群发话术！')">📋 一键复制</button>
+            </div>
+
+            <div class="grid-2" style="align-items:start;">
+              <div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>产品细分品类</label>
+                  <input id="recCategory" type="text" value="AI 视频生成 / 剪辑工具" oninput="updateRecruitCopy()" />
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>优先账号（白名单）与均曝门槛</label>
+                  <input id="recThreshold" type="text" value="优先 AI 视频生成和剪辑工具类 X 华语博主（近 30 天均曝 ≥ 5,000）" oninput="updateRecruitCopy()" />
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>暂不考虑类型（黑名单）</label>
+                  <input id="recExclude" type="text" value="Web3 和币圈类账号暂不考虑" oninput="updateRecruitCopy()" />
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>合作形式 & 预计发布时间</label>
+                  <input id="recFormat" type="text" value="实测视频发布（预计 12 月 28 日左右上线，送 Pro 测试号）" oninput="updateRecruitCopy()" />
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>结算平台与打款周期</label>
+                  <input id="recSettlement" type="text" value="主要通过京灵平台结算，内容发布并收到支付信息后 7 个工作日内支付" oninput="updateRecruitCopy()" />
+                </div>
+                <div class="form-grid" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label>预算参考</label>
+                    <input id="recBudget" type="text" value="1,500–5,000 RMB" oninput="updateRecruitCopy()" />
+                  </div>
+                  <div class="field">
+                    <label>报名截止时间</label>
+                    <input id="recDeadline" type="text" value="明晚 20:00" oninput="updateRecruitCopy()" />
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>组织模式</label>
+                  <select id="recMode" onchange="updateRecruitCopy()">
+                    <option value="profit">盈利统筹模式（填到手净价，团长统一对接结算）</option>
+                    <option value="nonprofit">公益互助模式（0 抽佣，仅初筛递表，入选直连甲方）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>飞书收集表报名链接</label>
+                  <input id="recLink" type="text" placeholder="粘贴飞书链接，如 https://xxx.feishu.cn/share/base/form/..." oninput="updateRecruitCopy()" />
+                </div>
+              </div>
+
+              <!-- Live WeChat Preview -->
+              <div>
+                <div class="wechat-preview">
+                  <div class="wx-header">💬 微信群聊 / 私聊实时排版预览（所见即所得）</div>
+                  <div class="wx-row">
+                    <div class="wx-avatar">团</div>
+                    <div class="wx-bubble" id="recruitOutput"></div>
+                  </div>
+                </div>
+                <div style="margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--violet-soft); font-size:12.6px; color:var(--text-secondary);">
+                  <strong style="color:var(--violet);">🎯 飞书组局 5 步收口：</strong>
+                  ① AI 初筛绿灯 → ② 发上方群公告收表 → ③ 剔除 Web3/刷量号 & 隐藏隐私列交甲方 → ④ 锁款/确认京灵结算周期 → ⑤ 收齐 72h 截图结案，收款 48h 内透明分账。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             09. VISUAL QUOTE & COMMISSION CALCULATOR
+        ============================================== -->
+        <section class="section" id="sec-calculator">
+          <div class="sec-banner g-gold">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">💰</div>
+              <div>
+                <h2>09｜报价加项 & 团单抽佣可视化速算器</h2>
+                <p>拖动滑块实时看收入构成彩色占比条，个人谈价和团单报总包两不误</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="pill-tabs">
+              <button class="pill-tab active" onclick="switchCalcTab('group', this)">👥 团单打包抽佣（滑块速算）</button>
+              <button class="pill-tab" onclick="switchCalcTab('solo', this)">👤 个人商单加项报价</button>
+            </div>
+
+            <!-- Group Calculator -->
+            <div class="tab-panel active" id="calc-group">
+              <div class="form-grid">
+                <div class="field">
+                  <label>单个博主平均到手净价</label>
+                  <input id="grpUnitNet" type="number" value="300" min="0" oninput="calcGroup()" />
+                </div>
+                <div class="field">
+                  <label>币种</label>
+                  <select id="grpCurrency" onchange="calcGroup()">
+                    <option value="USD">USD（美元）</option>
+                    <option value="RMB">RMB（人民币）</option>
+                    <option value="USDT">USDT</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>入选博主人数：<strong id="grpCountLabel" style="color:var(--indigo);">10 人</strong></label>
+                  <input id="grpCount" type="range" min="1" max="40" value="10" oninput="calcGroup()" />
+                </div>
+                <div class="field">
+                  <label>团长统筹服务费 / 加价比例：<strong id="grpMarginLabel" style="color:var(--pink);">15%</strong></label>
+                  <input id="grpMargin" type="range" min="0" max="35" value="15" oninput="calcGroup()" />
+                </div>
+              </div>
+
+              <div class="stack-bar">
+                <div class="stack-seg" id="grpBarCost" style="width:87%; background:#2e4b73;" title="博主总成本"></div>
+                <div class="stack-seg" id="grpBarProfit" style="width:13%; background:#467257;" title="团长毛利润"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+                <span>🟦 博主净成本占比：<strong id="grpCostPct">87%</strong></span>
+                <span>🟩 团长服务费占比：<strong id="grpProfitPct">13%</strong></span>
+              </div>
+
+              <div class="kpi-row">
+                <div class="kpi-box g-blue">
+                  <div class="kpi-label">向甲方报出的打包总价</div>
+                  <div class="kpi-val" id="grpClientTotal">3,450 USD</div>
+                  <div class="kpi-sub">单人对外价：<span id="grpUnitClient">345 USD</span></div>
+                </div>
+                <div class="kpi-box g-violet">
+                  <div class="kpi-label">需付博主总净成本</div>
+                  <div class="kpi-val" id="grpCreatorCost">3,000 USD</div>
+                  <div class="kpi-sub">建议先收 50% 定金：<span id="grpDeposit">1,725 USD</span></div>
+                </div>
+                <div class="kpi-box g-mint">
+                  <div class="kpi-label">团长毛利润（服务费）</div>
+                  <div class="kpi-val" id="grpProfit">450 USD</div>
+                  <div class="kpi-sub">飞书公式：<code>=净价*(1+比例)</code></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Solo Calculator -->
+            <div class="tab-panel" id="calc-solo">
+              <div class="form-grid">
+                <div class="field">
+                  <label>基础坑位费（短推 / Thread / 长文）</label>
+                  <input id="soloBase" type="number" value="400" min="0" oninput="calcSolo()" />
+                </div>
+                <div class="field">
+                  <label>币种</label>
+                  <select id="soloCurrency" onchange="calcSolo()">
+                    <option value="USD">USD（美元）</option>
+                    <option value="RMB">RMB（人民币）</option>
+                    <option value="USDT">USDT</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>加项：首页置顶（24h–72h）</label>
+                  <input id="soloPin" type="number" value="100" min="0" oninput="calcSolo()" />
+                </div>
+                <div class="field">
+                  <label>加项：多平台同步（公众号 / 小红书 / YT）</label>
+                  <input id="soloCross" type="number" value="150" min="0" oninput="calcSolo()" />
+                </div>
+                <div class="field">
+                  <label>加项：投流授权（Boost）或加急费</label>
+                  <input id="soloBoost" type="number" value="0" min="0" oninput="calcSolo()" />
+                </div>
+                <div class="field">
+                  <label>通道手续费 / 税点：<strong id="soloFeeLabel" style="color:var(--rose);">5%</strong></label>
+                  <input id="soloFeePct" type="range" min="0" max="20" value="5" oninput="calcSolo()" />
+                </div>
+              </div>
+
+              <div class="kpi-row">
+                <div class="kpi-box g-blue">
+                  <div class="kpi-label">基础 + 加项合计报价</div>
+                  <div class="kpi-val" id="soloTotalVal">650 USD</div>
+                  <div class="kpi-sub">50% 定金：<span id="soloDepositVal">325 USD</span></div>
+                </div>
+                <div class="kpi-box g-amber">
+                  <div class="kpi-label">甲方承担手续费/税点应报</div>
+                  <div class="kpi-val" id="soloGrossVal">684 USD</div>
+                  <div class="kpi-sub">按 <span id="soloFeeNote">5%</span> 倒推含费价</div>
+                </div>
+                <div class="kpi-box g-mint">
+                  <div class="kpi-label">自担通道费后预估净到手</div>
+                  <div class="kpi-val" id="soloNetVal">618 USD</div>
+                  <div class="kpi-sub">确认单务必写明费税归属</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             10. PITFALLS
+        ============================================== -->
+        <section class="section" id="sec-pitfalls">
+          <div class="sec-banner g-slate">
+            <div class="sec-banner-left">
+              <div class="sec-banner-icon">🚨</div>
+              <div>
+                <h2>10｜X 中文区 AI 赛道高频避坑 10 大红线</h2>
+                <p>按颜色分类一键筛选：安全红 / 算法蓝 / 财务橙 / 组局紫</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pill-tabs" id="pitfallTabs">
+            <button class="pill-tab active" onclick="filterPitfalls('all', this)">🌈 全部（10）</button>
+            <button class="pill-tab" onclick="filterPitfalls('safety', this)">🔴 安全与灰产</button>
+            <button class="pill-tab" onclick="filterPitfalls('algo', this)">🔵 X 算法与流量</button>
+            <button class="pill-tab" onclick="filterPitfalls('money', this)">🟠 收款与灵工平台</button>
+            <button class="pill-tab" onclick="filterPitfalls('group', this)">🟣 飞书组局坑</button>
+          </div>
+
+          <div class="grid-2" id="pitfallGrid">
+            <div class="pit-card" data-cat="safety" style="--pit-color:#b84a39;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>邮件附件藏木马，盗走 YouTube / X 账号</strong>
+                <span class="badge b-red">安全灰产</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">骗子常伪装大厂发加密压缩包或可执行客户端。凡要求下载本地安装包的陌生单，直接拒接；合约和 Brief 只看在线文档或纯 PDF。</p>
+            </div>
+
+            <div class="pit-card" data-cat="safety" style="--pit-color:#b84a39;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>套壳跑路站 / 自动续费陷阱毁口碑</strong>
+                <span class="badge b-red">安全灰产</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">演示页炫酷但退订无门。接单前必过 AI 尽调查 Reddit/Trustpilot 差评，并自己要账号跑通真实 Case，产品拉胯宁可不赚。</p>
+            </div>
+
+            <div class="pit-card" data-cat="algo" style="--pit-color:#2e4b73;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>甲方强行要求主贴挂外链 + 堆砌标签</strong>
+                <span class="badge b-blue">X 算法</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">X 对主贴直挂外链降权严重。前置教育甲方：主贴放原生视频/对比图讲痛点，把 UTM 链接和折扣码放评论区第 1 条，曝光和转化双赢。</p>
+            </div>
+
+            <div class="pit-card" data-cat="algo" style="--pit-color:#2e4b73;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>甲方把文案改成“AI 味硬广通稿”</strong>
+                <span class="badge b-blue">X 算法</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">审稿前约定边界：甲方控事实（产品名、功能、价格、链接），博主控人设与活人表达；硬改通稿导致数据暴跌不背锅。</p>
+            </div>
+
+            <div class="pit-card" data-cat="money" style="--pit-color:#c48a2d;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>国内灵工平台（京灵）海外华人收不了款 / 税点扯皮</strong>
+                <span class="badge b-amber">灵工与收款</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">大厂/出海公司常走京灵等平台（发后收支付信息 7 个工作日内付），通常需大陆身份证与银行卡。报名表务必前置勾选灵工支持与税前/税后口径。</p>
+            </div>
+
+            <div class="pit-card" data-cat="money" style="--pit-color:#c48a2d;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>跨境小团队发完帖玩失踪、拖欠尾款</strong>
+                <span class="badge b-amber">灵工与收款</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">陌生海外小团队坚持小额 100% 发前预付、大额 50% 定金 + 50% 发前结清；拒绝陌生甲方开口 Net-30/60 账期。</p>
+            </div>
+
+            <div class="pit-card" data-cat="money" style="--pit-color:#c48a2d;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>被要求“保底曝光量 / 保底注册数”</strong>
+                <span class="badge b-amber">灵工与收款</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">拒绝签署对赌转化协议。可提合理替代：按账号近 30 天均值交付，若远低于均值免费补一次转评或置顶 24h。</p>
+            </div>
+
+            <div class="pit-card" data-cat="group" style="--pit-color:#6a5d8f;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>混报 Web3 / 币圈号导致整批名单被甲方打回</strong>
+                <span class="badge b-violet">飞书组局</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">正规 AI 视频/编程工具品牌普遍排斥 Web3/币圈号。招募公告和飞书表提前标明黑白名单，筛掉无效报名并顺手引导转介绍同赛道华语博主。</p>
+            </div>
+
+            <div class="pit-card" data-cat="group" style="--pit-color:#6a5d8f;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>飞书组局后被甲方绕过团长私联“跳单”</strong>
+                <span class="badge b-violet">飞书组局</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">盈利模式下，发给甲方的飞书视图必须隐藏「联系微信/飞书号」和「博主到手净价」两列，全程由团长收口。</p>
+            </div>
+
+            <div class="pit-card" data-cat="group" style="--pit-color:#6a5d8f;">
+              <div class="card-head" style="margin-bottom:6px;">
+                <strong>没收定金先让群友发帖，甲方跑路背锅</strong>
+                <span class="badge b-violet">飞书组局</span>
+              </div>
+              <p style="font-size:13px; color:var(--text-secondary);">盈利模式绝不替陌生甲方口头担保垫资；公益模式则在公告和填表勾选里白纸黑字写明免责边界，避免好心办坏事。</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    /* =========================================
+       DATA DEFINITIONS
+    ========================================= */
+    const SOP_STAGES = [
+      {
+        id: 1, color: '#b84a39', grad: '#b84a39',
+        title: '线索筛查 & AI 尽调', short: '查邮箱/主体，丢给 AI 排雷灰产、套壳与木马',
+        items: [
+          { id: 's1_1', text: '统一收口留痕', note: 'X Bio 留商务邮箱/TG/微信，DM 意向尽快导流至邮件或微信留字据。' },
+          { id: 's1_2', text: '用「风险雷达 + AI 联网尽调」背调', note: '核查公司主体、Reddit/Trustpilot 差评、是否套壳/换脸/黑卡/币圈资金盘。' },
+          { id: 's1_3', text: '执行安全一票否决检查', note: '确认无诱导下载 .zip/.exe/.dmg 安装包或免费邮箱冒充大厂。' },
+          { id: 's1_4', text: '发出缺失信息追问清单', note: '一次性问清测试号、黑白名单、预算、京灵/Wise 结算方式与打款周期。' }
+        ]
+      },
+      {
+        id: 2, color: '#c26a3b', grad: '#c26a3b',
+        title: '产品实测 & 方案报价', short: '要 Pro 账号亲自实测，发 Media Kit 与加项报价',
+        items: [
+          { id: 's2_1', text: '申请 Pro 账号 / 免费额度亲自实测 20 分钟', note: '跑通 1–2 个真实场景，确认体验过关、不坑粉丝。' },
+          { id: 's2_2', text: '发送中英双版 Media Kit 报价单', note: '标明近 30 天均曝、互动/书签率、垂直受众画像与爆款案例。' },
+          { id: 's2_3', text: '拆清加项收费（Add-ons）', note: '首页置顶、多平台分发、投流授权（Boost）、加急费、竞品排他、不删帖期。' },
+          { id: 's2_4', text: '锁定计价模式（拒绝纯 CPS 白嫖）', note: '首选纯坑位费；优质高复购产品可接「保底坑位费 + Affiliate 分成」。' }
+        ]
+      },
+      {
+        id: 3, color: '#c48a2d', grad: '#c48a2d',
+        title: '确认条款 & 锁款排期', short: '定修改上限、结算平台（如京灵/Wise）与定金',
+        items: [
+          { id: 's3_1', text: '书面确认交付形式、预计发布日与时区', note: '写明免费修改上限（1–2 轮且仅限事实纠错）、审稿超 24h 排期顺延。' },
+          { id: 's3_2', text: '确认合规披露要求', note: '提前敲定是否需标 #ad / Sponsored / 合作推广。' },
+          { id: 's3_3', text: '核实收款渠道、税点与实名限制', note: '若走京灵等国内灵工平台确认大陆实名、含税口径及“发后 T+7 工作日”节点。' },
+          { id: 's3_4', text: '陌生客收妥预付 / 50% 定金再动笔', note: '小额 100% 发前预付，大额 50% 定金 + 50% 发前结；大厂走平台留书面确认。' }
+        ]
+      },
+      {
+        id: 4, color: '#467257', grad: '#467257',
+        title: 'Brief 对齐 & 创作', short: '主贴原生视频/对比图，评论区第 1 条挂 UTM 链接',
+        items: [
+          { id: 's4_1', text: '前置沟通 X 算法避坑机制', note: '主贴不挂外链、不堆砌标签，UTM 链接和折扣码统一放评论区第 1 条。' },
+          { id: 's4_2', text: '打造高停留/高书签实测内容', note: '反常识痛点 Hook + 15–45 秒原生录屏视频或 Before/After 实测对比图。' },
+          { id: 's4_3', text: '客观加入 1 条适用边界', note: '说明最适合谁用 & 1 个小局限，增强真实感反而拉高点击转化。' },
+          { id: 's4_4', text: '准备好首评 CTA 接龙文案', note: '包含专属链接、折扣码和 1 句话上手指引。' }
+        ]
+      },
+      {
+        id: 5, color: '#3d7680', grad: '#3d7680',
+        title: '审稿定稿 & 发前 QA', short: '控事实保活人感，实测链接、折扣码与尾款',
+        items: [
+          { id: 's5_1', text: '交初稿并提醒审稿边界', note: '请甲方重点核对事实/价格/卖点，保留博主日常语气以保证自然流量。' },
+          { id: 's5_2', text: '核对品牌英文大小写与官号 @handle', note: '严防拼写错误或 @ 错高仿号。' },
+          { id: 's5_3', text: '无痕模式实测 UTM / Affiliate 链接', note: '确认打开流畅、无 404、参数完整。' },
+          { id: 's5_4', text: '结账页实测折扣码（Promo Code）有效', note: '核对折扣幅度与有效期。' },
+          { id: 's5_5', text: '手机端预览排版 & 确认发前尾款到账', note: '视频音画同步、图片不裁切关键字；约定发前结尾款则查账后再发。' }
+        ]
+      },
+      {
+        id: 6, color: '#2e4b73', grad: '#2e4b73',
+        title: '发布 & 黄金 1 小时', short: '卡高峰发帖、秒接首评链接、拉官号互动助推',
+        items: [
+          { id: 's6_1', text: '卡中文区高峰时间窗发布', note: '北京时间 08:30–10:00、12:00–13:30、20:00–22:30（兼顾北美华人）。' },
+          { id: 's6_2', text: '主贴发出后 10 秒内接上评论区第 1 条', note: '让首批流量第一时间点到链接与福利码。' },
+          { id: 's6_3', text: '通知甲方官号/创始人转评互动', note: '配合点赞、补充评论或 RT/QT 拉高冷启动权重。' },
+          { id: 's6_4', text: '黄金 1 小时高频回复前 5–10 条评论', note: '认真答疑推高讨论度与停留时长。' }
+        ]
+      },
+      {
+        id: 7, color: '#6a5d8f', grad: '#6a5d8f',
+        title: '数据结案 & 收尾款', short: '回传 24h/72h 截图 + 评论区用户反馈，提交支付信息',
+        items: [
+          { id: 's7_1', text: '24h / 72h 截取 X Analytics 后台全量数据', note: 'Impressions、Engagements、Bookmarks、Profile Visits、Link Clicks。' },
+          { id: 's7_2', text: '附赠 3–5 条评论区真实用户槽点与需求总结', note: '极度拉高海外/大厂团队好感度，直接促成下次复购。' },
+          { id: 's7_3', text: '发正式 Invoice / 及时提交京灵等平台支付信息', note: '触发 T+7 工作日打款倒计时；逾期按 T+3 / T+7 温和跟进。' }
+        ]
+      },
+      {
+        id: 8, color: '#b56576', grad: '#b56576',
+        title: '台账沉淀 & 复购裂变', short: '记 CRM 台账、抛打包复购价、维护优质渠道',
+        items: [
+          { id: 's8_1', text: '录入个人商单 CRM 台账', note: '记下甲方/中介、报价、结算速度、72h 数据与合作体验评分。' },
+          { id: 's8_2', text: '顺势抛出打包复购方案 / 转介绍渠道维护', note: '如“下次发大版本 3 条打包 85 折”；自己撞档期也可飞书组局承接。' }
+        ]
+      }
+    ];
+
+    const RED_SIGNALS = [
+      { id: 'r1', label: '📎 发来 .zip/.exe/.dmg/加密压缩包' },
+      { id: 'r2', label: '🕵️ 查无公司主体 / 完全匿名空壳' },
+      { id: 'r3', label: '📧 用免费 Gmail 冒充大厂官方' },
+      { id: 'r4', label: '🤬 Reddit/Trustpilot 大量乱扣费/跑路差评' },
+      { id: 'r5', label: '🔞 涉及 NSFW/换脸/黑卡拼车/破解/币圈盘' }
+    ];
+    const AMBER_SIGNALS = [
+      { id: 'a1', label: '🐣 域名注册不满 6 个月，网上评价极少' },
+      { id: 'a2', label: '📦 疑似轻度 API 套壳但有垂直工作流优化' },
+      { id: 'a3', label: '⏳ 要求发布后较长账期且不走知名平台' },
+      { id: 'a4', label: '💬 不肯给 Pro 测试号只让照念通稿' }
+    ];
+
+    const STORAGE_KEY = 'x_ai_sop_v2_checks';
+    const DEAL_KEY = 'x_ai_sop_v2_deal';
+    const THEME_KEY = 'x_ai_sop_v3_wa_theme';
+    const LAYOUT_KEY = 'x_ai_sop_v2_layout';
+
+    let activeSection = 'sec-overview';
+    let layoutMode = 'tab';
+    let selectedRed = new Set();
+    let selectedAmber = new Set();
+    let celebrated = false;
+
+    /* =========================================
+       NAVIGATION & LAYOUT MODE
+    ========================================= */
+    function goSec(secId) {
+      activeSection = secId;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === secId));
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active-tab', s.id === secId));
+
+      const hero = document.getElementById('heroBanner');
+      hero.classList.toggle('hide-on-inner', layoutMode === 'tab' && secId !== 'sec-overview');
+
+      if (layoutMode === 'all') {
+        const el = document.getElementById(secId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      toggleSidebar(false);
+    }
+
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      document.body.classList.toggle('tab-mode', mode === 'tab');
+      document.getElementById('btnModeTab').classList.toggle('active', mode === 'tab');
+      document.getElementById('btnModeAll').classList.toggle('active', mode === 'all');
+      document.getElementById('heroBanner').classList.toggle('hide-on-inner', mode === 'tab' && activeSection !== 'sec-overview');
+      try { localStorage.setItem(LAYOUT_KEY, mode); } catch {}
+      showToast(mode === 'tab' ? '已切换：聚焦分页工作台模式' : '已切换：全景长卷浏览模式');
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('.t-dot').forEach(d => d.classList.toggle('active', d.dataset.t === theme));
+      try { localStorage.setItem(THEME_KEY, theme); } catch {}
+      const names = { kinari: '和纸生成（藍染）', matcha: '抹茶竹青（松葉）', sakura: '樱纸薄红（蘇芳）', sumi: '墨染深色（Sumi）' };
+      showToast(`已切换日式配色：${names[theme] || theme}`);
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('overlay').classList.toggle('show', open);
+    }
+
+    /* =========================================
+       CHECKLIST & BENTO PIPELINE
+    ========================================= */
+    function getChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveChecks(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {}
+    }
+
+    function renderPipelineAndStages() {
+      const checks = getChecks();
+
+      // 1. Bento Pipe
+      document.getElementById('bentoPipe').innerHTML = SOP_STAGES.map(st => {
+        const done = st.items.filter(i => checks[i.id]).length;
+        const pct = Math.round((done / st.items.length) * 100);
+        return `
+          <button class="pipe-tile ${pct === 100 ? 'done' : ''}" style="--tile-grad:${st.grad};" onclick="jumpToStage(${st.id})">
+            <div class="pipe-top">
+              <span class="pipe-badge">STEP 0${st.id}</span>
+              <span class="pipe-pct">${pct === 100 ? '✓ 完成' : `${done}/${st.items.length}`}</span>
+            </div>
+            <div class="pipe-name">${st.title}</div>
+            <div class="pipe-desc">${st.short}</div>
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Stage Accordions
+      const openIds = new Set(Array.from(document.querySelectorAll('.stage-card.open')).map(el => +el.dataset.id));
+      if (!openIds.size) { openIds.add(1); openIds.add(2); }
+
+      document.getElementById('stagesContainer').innerHTML = SOP_STAGES.map(st => {
+        const done = st.items.filter(i => checks[i.id]).length;
+        const isDone = done === st.items.length;
+        return `
+          <div class="stage-card ${openIds.has(st.id) ? 'open' : ''}" id="stage-${st.id}" data-id="${st.id}" style="--stage-color:${st.color}; --stage-grad:${st.grad};">
+            <div class="stage-head" onclick="this.parentElement.classList.toggle('open')">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="stage-num-pill">阶段 ${st.id}</span>
+                <div>
+                  <div style="font-weight:800; font-size:15px;">${st.title}</div>
+                  <div style="font-size:12.3px; color:var(--text-muted);">${st.short}</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="badge ${isDone ? 'b-green' : 'b-violet'}">${done} / ${st.items.length}</span>
+                <span class="chev">▼</span>
+              </div>
+            </div>
+            <div class="stage-body">
+              ${st.items.map(it => {
+                const c = !!checks[it.id];
+                return `
+                  <label class="chk-row ${c ? 'checked' : ''}">
+                    <input type="checkbox" ${c ? 'checked' : ''} onchange="toggleCheck('${it.id}', this.checked)" />
+                    <div class="chk-main">
+                      <strong>${it.text}</strong>
+                      <span class="chk-note">${it.note}</span>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateProgressRings();
+    }
+
+    function toggleCheck(id, val) {
+      const checks = getChecks();
+      checks[id] = val;
+      saveChecks(checks);
+      renderPipelineAndStages();
+    }
+
+    function updateProgressRings() {
+      const checks = getChecks();
+      let total = 0, done = 0;
+      SOP_STAGES.forEach(s => {
+        total += s.items.length;
+        done += s.items.filter(i => checks[i.id]).length;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const circ = 2 * Math.PI * 18;
+      document.getElementById('ringFg').style.strokeDashoffset = circ * (1 - pct / 100);
+      document.getElementById('ringNum').textContent = pct + '%';
+      document.getElementById('ringSub').textContent = `已完成 ${done} / ${total} 项`;
+      document.getElementById('navOverviewPill').textContent = pct + '%';
+      document.getElementById('heroProgress').textContent = pct + '%';
+      document.getElementById('heroProgressSub').textContent = `${done} / ${total} 步已勾选`;
+
+      if (pct === 100 && !celebrated) {
+        celebrated = true;
+        launchConfetti();
+        showToast('🎉 恭喜！本单 SOP 全部 30 步已圆满完成！');
+      } else if (pct < 100) {
+        celebrated = false;
+      }
+    }
+
+    function jumpToStage(stageId) {
+      goSec('sec-personal-sop');
+      setTimeout(() => {
+        const el = document.getElementById('stage-' + stageId);
+        if (el) {
+          el.classList.add('open');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    function expandAllStages() {
+      const cards = Array.from(document.querySelectorAll('.stage-card'));
+      const openAll = cards.some(c => !c.classList.contains('open'));
+      cards.forEach(c => c.classList.toggle('open', openAll));
+    }
+
+    function resetChecklist() {
+      if (!confirm('确定清空当前勾选进度，开启新一单吗？')) return;
+      saveChecks({});
+      renderPipelineAndStages();
+      showToast('已重置勾选，祝新单顺利！');
+    }
+
+    function saveDealName() {
+      const v = document.getElementById('currentDealName').value;
+      try { localStorage.setItem(DEAL_KEY, v); } catch {}
+      if (v.trim()) document.getElementById('csvCampaign').value = v.trim();
+    }
+
+    /* =========================================
+       RISK RADAR & AI DUE DILIGENCE
+    ========================================= */
+    function renderRadarChips() {
+      document.getElementById('redSignals').innerHTML = RED_SIGNALS.map(s => `
+        <button class="sig-chip ${selectedRed.has(s.id) ? 'active-red' : ''}" onclick="toggleSignal('red','${s.id}')">${s.label}</button>
+      `).join('');
+      document.getElementById('amberSignals').innerHTML = AMBER_SIGNALS.map(s => `
+        <button class="sig-chip ${selectedAmber.has(s.id) ? 'active-amber' : ''}" onclick="toggleSignal('amber','${s.id}')">${s.label}</button>
+      `).join('');
+      updateVerdict();
+    }
+
+    function toggleSignal(type, id) {
+      const set = type === 'red' ? selectedRed : selectedAmber;
+      if (set.has(id)) set.delete(id); else set.add(id);
+      renderRadarChips();
+    }
+
+    function resetRadar() {
+      selectedRed.clear();
+      selectedAmber.clear();
+      renderRadarChips();
+      showToast('已重置风险雷达');
+    }
+
+    function updateVerdict() {
+      const box = document.getElementById('verdictBox');
+      const title = document.getElementById('verdictTitle');
+      const desc = document.getElementById('verdictDesc');
+      const fill = document.getElementById('verdictFill');
+      const navPill = document.getElementById('navRiskPill');
+      const heroRisk = document.getElementById('heroRisk');
+      const heroSub = document.getElementById('heroRiskSub');
+
+      box.className = 'verdict-box';
+      if (selectedRed.size > 0) {
+        box.classList.add('verdict-red');
+        title.textContent = `🔴 红灯警报 · 命中 ${selectedRed.size} 条致命红线`;
+        desc.textContent = '强烈建议立刻拒单并拉黑！绝不要运行对方发来的附件，也绝不能把该单发进社群组局，直接点下方复制婉拒话术。';
+        fill.style.width = Math.min(100, 65 + selectedRed.size * 12) + '%';
+        fill.style.background = '#b84a39';
+        navPill.textContent = '红灯';
+        heroRisk.textContent = '🔴 红灯';
+        heroSub.textContent = `命中 ${selectedRed.size} 条高危红线`;
+      } else if (selectedAmber.size > 0) {
+        box.classList.add('verdict-amber');
+        title.textContent = `🟡 黄灯预警 · 命中 ${selectedAmber.size} 条谨慎项`;
+        desc.textContent = '不可直接盲推！必须先要 Pro 测试号亲自跑通 20 分钟 + 核查退订扣费流程；文案只讲实测功能，不替公司背景背书。';
+        fill.style.width = Math.min(62, 30 + selectedAmber.size * 10) + '%';
+        fill.style.background = '#c48a2d';
+        navPill.textContent = '黄灯';
+        heroRisk.textContent = '🟡 黄灯';
+        heroSub.textContent = `命中 ${selectedAmber.size} 条需核查项`;
+      } else {
+        box.classList.add('verdict-green');
+        title.textContent = '🟢 绿灯 · 暂未命中红黄线';
+        desc.textContent = '当前未点选高危信号。请配合下方 6 维度联网 Prompt 丢给 AI 跑完背调确认后，放心进入报价或飞书组局。';
+        fill.style.width = '14%';
+        fill.style.background = '#467257';
+        navPill.textContent = '绿灯';
+        heroRisk.textContent = '🟢 绿灯';
+        heroSub.textContent = '未检出高危红线';
+      }
+    }
+
+    function quickCopyReject(lang) {
+      const text = lang === 'zh'
+        ? '感谢邀请！我们内部评估了一下产品方向和账号近期的合规/内容排期，这次暂时不太匹配，就先不合作了。祝你们项目推进顺利！'
+        : "Hi [Name], thanks for thinking of me! After reviewing the product and my current content/compliance guidelines, I don't think this campaign is the right fit for my audience right now, so I'll have to pass. Wishing your team all the best!";
+      copyRaw(text, lang === 'zh' ? '已复制中文婉拒话术！' : 'Copied English pass template!');
+    }
+
+    function updateDDPrompt() {
+      const brand = document.getElementById('ddBrand').value.trim() || '【填写品牌/产品名】';
+      const domain = document.getElementById('ddDomain').value.trim() || '【填写官网域名】';
+      const entity = document.getElementById('ddEntity').value.trim() || '【填写公司主体，未查到写“未写明”】';
+      const email = document.getElementById('ddEmail').value.trim() || '【填写发件邮箱或中介渠道】';
+      const goal = document.getElementById('ddGoal').value.trim() || '【填写推广诉求与动作】';
+
+      document.getElementById('ddPromptOutput').textContent = `我是一名 X / YouTube AI 赛道创作者，收到以下商业推广邀约，请你联网帮我做一次严格的风险尽调（判断是不是灰产、套壳割韭菜、或高风险诈骗公司）：
+
+- 品牌/产品名：${brand}
+- 官网域名：${domain}
+- 公司法律主体：${entity}
+- 发件邮箱/联系渠道：${email}
+- 推广诉求：${goal}
+
+请从以下 6 个维度调查并给出事实依据（附信息来源，查不到请明确写“未查到”，不要编造）：
+1. 【公司与团队背景】注册地、成立时间、是否有公开创始人/融资记录，还是完全匿名的空壳公司？
+2. 【域名与产品真实性】域名注册时长、官网活跃度；是自研技术，还是纯 API 粗暴套壳换皮卖高价？
+3. 【用户真实口碑与投诉】检索 Reddit、Trustpilot、X、V2EX、小红书，是否存在大量“无法取消订阅/乱扣费/跑路/封号”差评？
+4. 【灰产与合规红线】是否涉及 NSFW/换脸、盗版/黑卡共享账号、无牌照 AI 量化资金盘、隐私窃取或可疑本地安装包？
+5. 【YouTube / X 平台风险】推广该产品是否易触发 YouTube 社区准则警告（Strike）或 X 广告/安全风控？
+6. 【最终判定】给出「🟢绿灯（可接）/ 🟡黄灯（需实测限定措辞）/ 🔴红灯（强烈建议拒接）」评级，并用 3 句话总结核心理由。`;
+    }
+
+    function fillDemoDD() {
+      document.getElementById('ddBrand').value = 'PixelSwap AI';
+      document.getElementById('ddDomain').value = 'https://pixelswap-ai.example';
+      document.getElementById('ddEntity').value = '官网未写明公司主体';
+      document.getElementById('ddEmail').value = 'marketing.pixelswap@gmail.com';
+      document.getElementById('ddGoal').value = '要求发 1 条 X 视频演示一键换脸年卡，并发了一个 .zip 测试包';
+      selectedRed.add('r1'); selectedRed.add('r2'); selectedRed.add('r3'); selectedRed.add('r5');
+      renderRadarChips();
+      updateDDPrompt();
+      showToast('已模拟高危灰产案例并点亮红灯预警！');
+    }
+
+    /* =========================================
+       SKILL COMMAND BUILDER
+    ========================================= */
+    function updateSkillCommand() {
+      const lead = document.getElementById('skLead').value.trim() || '【在这里粘贴品牌方/中介发来的官网、邮箱、产品名或需求原文】';
+      const mode = document.getElementById('skMode').value;
+      const link = document.getElementById('skFeishuLink').value.trim();
+
+      const modeMap = {
+        group_profit: '社群组局 · 盈利统筹模式（抽佣 15%，对外隐藏博主隐私列）',
+        group_nonprofit: '社群组局 · 公益互助模式（0 抽佣，仅撮合免责）',
+        solo: '个人单接模式（不需要群发招募和飞书报名表）'
+      };
+      const linkLine = link
+        ? `- 已有飞书报名链接：${link}（直接嵌入 3 套群发话术）`
+        : '- 飞书报名链接：尚未创建，请直接运行脚本生成可导入飞书多维表格的 CSV 文件并给 30 秒建表步骤';
+
+      document.getElementById('skillCmdOutput').textContent = `请使用 x-ai-sponsorship-ops skill 帮我一条龙处理这个商单：
+
+【商单原始线索】
+${lead}
+
+【我的合作模式】
+- ${modeMap[mode]}
+${mode === 'solo' ? '' : linkLine}
+
+请按 SOP 依次输出：
+1. 联网 AI 尽调报告（查主体、口碑、套壳/灰产/木马风险，给红/黄/绿灯判定；红灯自动熔断并给拒单话术）；
+2. 品牌方/中介信息缺项清单 + 可直接复制的中/英文追问话术（含测试号、黑白名单、京灵等灵工平台结算周期）；${mode === 'solo' ? '' : '\n3. 飞书 14+8 字段建表 CSV 文件与防跳单视图配置指引；\n4. 3 套群发招募话术（大群公告 / 极简快讯 / 头部 1v1 私聊，含同赛道转介绍引导）。'}`;
+    }
+
+    function fillDemoSkill() {
+      document.getElementById('skLead').value = '某 AI 视频生成与剪辑工具找 X 华语博主，优先 AI 视频剪辑类，Web3 和币圈账号暂不考虑，预计 12 月 28 日左右发视频，费用通过京灵平台在发布并收到支付信息后 7 个工作日内支付，欢迎推荐同赛道博主。';
+      updateSkillCommand();
+      showToast('已填入实战案例，复制发给 Agent 即可一条龙跑完！');
+    }
+
+    /* =========================================
+       BRAND INTAKE DYNAMIC GENERATOR
+    ========================================= */
+    let currentIntakeMode = 'zh';
+    function setIntakeMode(mode, btn) {
+      currentIntakeMode = mode;
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateBrandIntakeReply();
+    }
+    function clearBrandIntake() {
+      document.querySelectorAll('.intake-chk').forEach(c => c.checked = false);
+      updateBrandIntakeReply();
+      showToast('已全部重置为待追问');
+    }
+    function updateBrandIntakeReply() {
+      const provided = {};
+      let missingCount = 0;
+      document.querySelectorAll('.intake-card').forEach(card => {
+        const chk = card.querySelector('.intake-chk');
+        const has = chk.checked;
+        provided[chk.dataset.key] = has;
+        if (!has) missingCount++;
+        card.classList.toggle('has-it', has);
+        card.querySelector('.intake-status').textContent = has ? '✓ 已提供' : '待追问';
+      });
+      document.getElementById('navIntakePill').textContent = missingCount ? `缺${missingCount}项` : '已齐备';
+      document.getElementById('heroMissing').textContent = missingCount ? `${missingCount} 大类` : '✅ 齐备';
+
+      const out = document.getElementById('intakeReplyOutput');
+      if (currentIntakeMode === 'reject_zh') {
+        out.textContent = '感谢邀请！我们内部评估了一下产品方向和账号近期的合规/内容排期，这次暂时不太匹配，就先不合作了。祝你们项目推进顺利！';
+        return;
+      }
+      if (currentIntakeMode === 'reject_en') {
+        out.textContent = "Hi [Name], thanks for thinking of me! After reviewing the product and my current content/compliance guidelines, I don't think this campaign is the right fit for my audience right now, so I'll have to pass. Wishing your team all the best!";
+        return;
+      }
+
+      const zhItems = [
+        { k: 'product', t: '【主体与实测】公司主体/官网、官方 X @handle，以及能否提供 1 个 Pro 测试账号/额度先跑通实测？' },
+        { k: 'format', t: '【形式与排期】推广形式（短推/Thread/长文/实测视频）、预计上线日期（含时区）及是否需要置顶/多平台同步/投流授权？' },
+        { k: 'angle', t: '【卖点与挂链】本次最想突出的 1–2 个核心场景，以及专属 UTM 链接/折扣码？（注：X 主贴挂外链限流，常规做法是主贴干货演示、评论区第 1 条挂链）' },
+        { k: 'budget', t: '【预算与灵工结算】预算区间、结算币种及渠道（微信支付宝 / 对公 / 京灵等国内灵工平台 / Wise / USDT），以及打款周期（如预付还是发后提交支付信息 7 个工作日内、报价含税还是税后净价）？' },
+        { k: 'review', t: '【审稿与合规】审稿对接人与反馈时效（建议 24h 内，仅限 1–2 轮事实修改）及是否需标注 #ad / Sponsored？' },
+        { k: 'group', t: '【账号黑白名单与转介绍】如果一起推荐/组局匹配 X 华语博主，优先哪类细分垂类（如 AI 视频/剪辑/编程）？是否排除 Web3 / 币圈类账号？均曝门槛是多少？' }
+      ];
+      const enItems = [
+        { k: 'product', t: 'Product & Access: Company entity, official website, X @handle, and a Pro trial account / credits for hands-on testing.' },
+        { k: 'format', t: 'Deliverables & Timeline: Format (Post / Thread / X Article / Demo video), target launch window (with timezone), and add-ons (pinning, cross-posting, boost).' },
+        { k: 'angle', t: 'Angle & Tracking: Top 1–2 core highlights plus UTM link / promo code. (Note: We place links in the 1st reply to avoid X reach throttling.)' },
+        { k: 'budget', t: 'Budget & Payout: Budget range, payout rail (Wise / PayPal / Wire / USDC / local payout platform), payment trigger & net window (e.g., 50% upfront vs. 7 business days post-publish), and tax/fee coverage.' },
+        { k: 'review', t: 'Review & Compliance: Reviewer turnaround (within 24h; 1–2 factual revision rounds) and mandatory disclosure tags (#ad / Sponsored).' },
+        { k: 'group', t: 'Creator Allow/Blocklist (if multi-KOL): Priority niches (e.g., AI video/editing, dev tools), excluded types (e.g., Web3/crypto), min avg. views, and brand disclosure rules.' }
+      ];
+
+      const list = (currentIntakeMode === 'zh' ? zhItems : enItems).filter(i => !provided[i.k]);
+      if (!list.length) {
+        out.textContent = currentIntakeMode === 'zh'
+          ? '🎉 所有 6 大类关键信息均已齐备！可以直接进入实测、报价锁款或飞书组局。'
+          : '🎉 All 6 intake categories confirmed! Ready to test, quote, or launch recruitment.';
+        return;
+      }
+      const numbered = list.map((it, idx) => `${idx + 1}. ${it.t}`).join('\n');
+      out.textContent = currentIntakeMode === 'zh'
+        ? `哈喽！产品方向我初步看了一下，很契合我们 X 中文区 AI 受众。\n为了尽快给你出精准报价 / 匹配合适博主，麻烦补充一下以下几项信息（有现成 Brief 直接发我也行）：\n\n${numbered}\n\n收到后我尽快给到具体排期与方案～`
+        : `Hi [Name], thanks for reaching out! The product looks very relevant to my Chinese AI creator & builder audience on X.\nTo share an accurate quote (or curate a tailored creator shortlist), could you please confirm:\n\n${numbered}\n\nLooking forward to getting started!`;
+    }
+
+    /* =========================================
+       FEISHU VIEW SIMULATOR & CSV EXPORT
+    ========================================= */
+    function setFeishuPreview(mode, btn) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cols = document.querySelectorAll('#feishuPreviewTable .sensitive-col');
+      cols.forEach(c => {
+        c.classList.toggle('hide-client-col', mode === 'client');
+      });
+      showToast(mode === 'client' ? '🛡️ 已隐藏微信与到手净价（甲方安全视图）' : '🔐 已切回团长完整视图');
+    }
+
+    function downloadFeishuCSV() {
+      const camp = (document.getElementById('csvCampaign')?.value || 'AI商单项目').trim();
+      const mode = document.getElementById('csvMode')?.value || 'profit';
+      const margin = parseFloat(document.getElementById('csvMargin')?.value) || 15;
+      const cur = document.getElementById('csvCurrency')?.value || 'RMB';
+      const isProfit = mode === 'profit';
+      const sampleNet = cur === 'RMB' ? 2000 : 300;
+      const sampleOut = isProfit ? Math.round(sampleNet * (1 + margin / 100)) : sampleNet;
+
+      const headers = [
+        '商单项目名称', '博主昵称',
+        isProfit ? '联系微信/飞书号(对外隐藏)' : '联系微信/飞书号',
+        '主阵地平台', '账号主页链接', '账号细分垂类(排除Web3/币圈筛查)',
+        '当前粉丝量', '近30天单条平均曝光', '擅长内容形式',
+        `单次参考报价(${cur}-到手净价)`,
+        isProfit ? `对外提报报价(${cur}-含${margin}%服务费)` : `对外提报报价(${cur}-0抽佣原价)`,
+        '是否接受置换或佣金', '收款方式与灵工平台支持(如京灵/Wise/对公)',
+        '代表性商单或爆款链接', '推荐人昵称(裂变转介绍选填)', '合作规则确认',
+        '甲方是否翻牌', '测试账号已发', '初稿链接', '审稿状态', '实际发布链接', '72h数据截图', '结算与支付信息状态'
+      ];
+      const row = [
+        camp, '示例博主A（导入后可删）', 'wxid_demo123',
+        'X 中文区', 'https://x.com/example', 'AI视频生成/剪辑工具（无Web3/币圈内容）',
+        '25000', '18000', '短推图文; 实测短视频',
+        String(sampleNet), String(sampleOut), '仅接受纯坑位费',
+        '支持国内灵工平台(京灵); Wise; 微信支付宝',
+        'https://x.com/example/status/123456', '',
+        isProfit ? '已确认数据真实且知晓团长统筹模式' : '已确认数据真实且知晓0抽佣公益撮合',
+        '待定', '未发', '', '待初稿', '', '', '未提交支付信息'
+      ];
+
+      const csv = [headers, row].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `飞书报名与执行看板_${camp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`✅ 已导出「${camp}」飞书 CSV！直接拖入多维表格建表`);
+    }
+
+    /* =========================================
+       3-VERSION BROADCAST + WECHAT LIVE PREVIEW
+    ========================================= */
+    let currentRecruitVariant = 'formal';
+    function setRecruitVariant(v, btn) {
+      currentRecruitVariant = v;
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateRecruitCopy();
+    }
+
+    function updateRecruitCopy() {
+      const cat = document.getElementById('recCategory').value.trim() || '[细分品类]';
+      const th = document.getElementById('recThreshold').value.trim() || '[优先账号与均曝要求]';
+      const exc = document.getElementById('recExclude').value.trim() || 'Web3 / 币圈类账号暂不考虑';
+      const fmt = document.getElementById('recFormat').value.trim() || '[推广形式与预计发布时间]';
+      const settle = document.getElementById('recSettlement').value.trim() || '[结算方式与打款周期]';
+      const mode = document.getElementById('recMode').value;
+      const budget = document.getElementById('recBudget').value.trim() || '[预算参考]';
+      const ddl = document.getElementById('recDeadline').value.trim() || '[截止时间]';
+      const link = document.getElementById('recLink').value.trim() || '[粘贴你的飞书收集表链接]';
+
+      const modeLine = mode === 'profit'
+        ? '团长统一统筹对接（填你的到手净价即可，透明跟进，收款后 48h 内分账）'
+        : '本次 0 抽佣公益互助撮合（仅帮忙初筛递表；入选后拉群由双方直连确认条款与收款）';
+      const modeShort = mode === 'profit' ? '填到手净价，团长统一对接结算' : '0 抽佣公益撮合，入选直连甲方';
+
+      let text = '';
+      if (currentRecruitVariant === 'formal') {
+        text = `【商单招募｜已过 AI 尽调】某${cat}推广
+
+1. 品牌概况：正规团队（已过 AI 实体与口碑尽调，无灰产风险，入选后同步具体产品）
+2. 优先账号（白名单）：${th}
+3. 暂不考虑（黑名单）：${exc}
+4. 合作形式与排期：${fmt}
+5. 预算与结算：${budget}；${settle}
+6. 组织模式：${modeLine}
+7. 报名截止：${ddl}
+
+👉 飞书报名链接：${link}
+
+💡 如果各位老师有该类型的 X 华语博主推荐，同样感激不尽（表里可填推荐人）！入选后会私聊拉执行群，未入选不再逐一打扰～`;
+      } else if (currentRecruitVariant === 'short') {
+        text = `⚡ 新单来活（已过 AI 尽调）：某${cat}找 X 华语 AI 博主
+- 优先：${th}（⚠️ ${exc}）
+- 形式排期：${fmt}
+- 预算结算：${budget}｜${settle}（${modeShort}）
+- 截止：${ddl}
+👉 1 分钟填飞书表：${link}（欢迎推荐同赛道博主朋友！）`;
+      } else {
+        text = `哈喽 [昵称]，刚接了一个「${cat}」的正规单子（已过 AI 尽调，甲方明确要垂直 AI 账号、${exc}），预算参考 ${budget}，第一时间想到你账号调性超契合。
+
+排期形式：${fmt}；结算：${settle}（${modeShort}）。这周有空的话方便填下这个 1 分钟飞书表吗？没空也欢迎随手推荐一两位同类型 X 华语博主朋友，感激不尽～
+${link}`;
+      }
+      document.getElementById('recruitOutput').textContent = text;
+    }
+
+    /* =========================================
+       VISUAL CALCULATORS
+    ========================================= */
+    const fmt = n => Math.round(n).toLocaleString('en-US');
+
+    function switchCalcTab(key, btn) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['group', 'solo'].forEach(k => document.getElementById('calc-' + k).classList.toggle('active', k === key));
+    }
+
+    function calcGroup() {
+      const unitNet = parseFloat(document.getElementById('grpUnitNet').value) || 0;
+      const count = parseInt(document.getElementById('grpCount').value, 10) || 1;
+      const margin = parseFloat(document.getElementById('grpMargin').value) || 0;
+      const cur = document.getElementById('grpCurrency').value;
+
+      document.getElementById('grpCountLabel').textContent = count + ' 人';
+      document.getElementById('grpMarginLabel').textContent = margin + '%';
+
+      const cost = unitNet * count;
+      const unitClient = unitNet * (1 + margin / 100);
+      const total = unitClient * count;
+      const profit = total - cost;
+      const costPct = total > 0 ? Math.round((cost / total) * 100) : 100;
+      const profitPct = 100 - costPct;
+
+      document.getElementById('grpBarCost').style.width = costPct + '%';
+      document.getElementById('grpBarProfit').style.width = profitPct + '%';
+      document.getElementById('grpCostPct').textContent = costPct + '%';
+      document.getElementById('grpProfitPct').textContent = profitPct + '%';
+
+      document.getElementById('grpClientTotal').textContent = `${fmt(total)} ${cur}`;
+      document.getElementById('grpUnitClient').textContent = `${fmt(unitClient)} ${cur}`;
+      document.getElementById('grpCreatorCost').textContent = `${fmt(cost)} ${cur}`;
+      document.getElementById('grpDeposit').textContent = `${fmt(total * 0.5)} ${cur}`;
+      document.getElementById('grpProfit').textContent = `${fmt(profit)} ${cur}`;
+      document.getElementById('heroProfit').textContent = `${fmt(profit)} ${cur}`;
+    }
+
+    function calcSolo() {
+      const base = parseFloat(document.getElementById('soloBase').value) || 0;
+      const pin = parseFloat(document.getElementById('soloPin').value) || 0;
+      const cross = parseFloat(document.getElementById('soloCross').value) || 0;
+      const boost = parseFloat(document.getElementById('soloBoost').value) || 0;
+      const fee = parseFloat(document.getElementById('soloFeePct').value) || 0;
+      const cur = document.getElementById('soloCurrency').value;
+
+      document.getElementById('soloFeeLabel').textContent = fee + '%';
+      const total = base + pin + cross + boost;
+      const gross = fee >= 100 ? total : total / (1 - fee / 100);
+      const net = total * (1 - fee / 100);
+
+      document.getElementById('soloTotalVal').textContent = `${fmt(total)} ${cur}`;
+      document.getElementById('soloDepositVal').textContent = `${fmt(total * 0.5)} ${cur}`;
+      document.getElementById('soloGrossVal').textContent = `${fmt(gross)} ${cur}`;
+      document.getElementById('soloFeeNote').textContent = fee + '%';
+      document.getElementById('soloNetVal').textContent = `${fmt(net)} ${cur}`;
+    }
+
+    /* =========================================
+       PITFALL FILTER
+    ========================================= */
+    function filterPitfalls(cat, btn) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#pitfallGrid .pit-card').forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    /* =========================================
+       COMMAND PALETTE (⌘K)
+    ========================================= */
+    const CMD_ACTIONS = [
+      { label: '⚡ 跳转到：一条龙自动化 Skill 召唤台', tag: '模块', fn: () => goSec('sec-skill-hub') },
+      { label: '🛡️ 跳转到：AI 灰产尽调 & 10秒风控雷达', tag: '模块', fn: () => goSec('sec-due-diligence') },
+      { label: '📋 跳转到：需要品牌方提供哪些信息（动态缺项）', tag: '模块', fn: () => goSec('sec-brand-intake') },
+      { label: '📊 跳转到：飞书 14 字段 & 防跳单视图模拟', tag: '模块', fn: () => goSec('sec-feishu-table') },
+      { label: '📣 跳转到：3 套群发招募话术 & 微信气泡预览', tag: '模块', fn: () => goSec('sec-feishu-flow') },
+      { label: '💰 跳转到：报价与团单抽佣可视化速算器', tag: '模块', fn: () => goSec('sec-calculator') },
+      { label: '🚨 跳转到：高频避坑（京灵灵工/Web3币圈/防跳单）', tag: '模块', fn: () => goSec('sec-pitfalls') },
+      { label: '⬇️ 快捷动作：一键下载飞书多维表格 CSV', tag: '动作', fn: () => downloadFeishuCSV() },
+      { label: '📋 快捷动作：一键复制 AI 联网尽调 Prompt', tag: '动作', fn: () => copyText('ddPromptOutput', '已复制 AI 尽调 Prompt！') },
+      { label: '📋 快捷动作：一键复制当前群发招募话术', tag: '动作', fn: () => copyText('recruitOutput', '已复制群发招募话术！') },
+      { label: '📄 切换日式配色：生成和纸（藍染・默认）', tag: '和色', fn: () => setTheme('kinari') },
+      { label: '🍵 切换日式配色：抹茶竹青（松葉）', tag: '和色', fn: () => setTheme('matcha') },
+      { label: '🌸 切换日式配色：樱纸薄红（蘇芳）', tag: '和色', fn: () => setTheme('sakura') },
+      { label: '🖤 切换日式配色：墨染深色（Sumi）', tag: '和色', fn: () => setTheme('sumi') }
+    ];
+
+    function openCmd() {
+      document.getElementById('cmdModal').classList.add('show');
+      const inp = document.getElementById('cmdInput');
+      inp.value = '';
+      renderCmdList();
+      setTimeout(() => inp.focus(), 40);
+    }
+    function closeCmd() {
+      document.getElementById('cmdModal').classList.remove('show');
+    }
+    function renderCmdList() {
+      const q = document.getElementById('cmdInput').value.trim().toLowerCase();
+      const hits = CMD_ACTIONS.filter(a => !q || a.label.toLowerCase().includes(q) || a.tag.includes(q));
+      document.getElementById('cmdList').innerHTML = hits.length
+        ? hits.map((a, idx) => `
+            <button class="cmd-item" onclick="runCmd(${CMD_ACTIONS.indexOf(a)})">
+              <span>${a.label}</span>
+              <span class="badge b-violet">${a.tag}</span>
+            </button>
+          `).join('')
+        : '<div style="padding:18px; text-align:center; color:var(--text-muted);">未找到匹配项</div>';
+    }
+    function runCmd(idx) {
+      closeCmd();
+      CMD_ACTIONS[idx].fn();
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === 'Escape') {
+        closeCmd();
+      }
+    });
+
+    /* =========================================
+       CLIPBOARD, TOAST & CONFETTI
+    ========================================= */
+    function copyText(elId, msg) {
+      copyRaw(document.getElementById(elId).textContent, msg);
+    }
+    function copyRaw(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else { fallbackCopy(text, msg); }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function launchConfetti() {
+      const colors = ['#2e4b73', '#b84a39', '#467257', '#c48a2d', '#6a5d8f', '#b56576'];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (1.2 + Math.random() * 1.1) + 's';
+        el.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+    }
+
+    /* =========================================
+       INIT
+    ========================================= */
+    (function init() {
+      const t = localStorage.getItem(THEME_KEY);
+      if (t) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.querySelectorAll('.t-dot').forEach(d => d.classList.toggle('active', d.dataset.t === t));
+      }
+      const lm = localStorage.getItem(LAYOUT_KEY);
+      if (lm === 'all') {
+        layoutMode = 'all';
+        document.body.classList.remove('tab-mode');
+        document.getElementById('btnModeTab').classList.remove('active');
+        document.getElementById('btnModeAll').classList.add('active');
+      }
+      const savedDeal = localStorage.getItem(DEAL_KEY);
+      if (savedDeal) {
+        document.getElementById('currentDealName').value = savedDeal;
+        document.getElementById('csvCampaign').value = savedDeal;
+      }
+
+      renderPipelineAndStages();
+      renderRadarChips();
+      updateDDPrompt();
+      updateSkillCommand();
+      updateBrandIntakeReply();
+      updateRecruitCopy();
+      calcGroup();
+      calcSolo();
+    })();
+  </script>
+</body>
+</html>
